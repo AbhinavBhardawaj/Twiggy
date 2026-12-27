@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY, email TEXT UNIQUE, password TEXT, sandbox BIGINT);
+CREATE TABLE IF NOT EXISTS profiles(uid TEXT PRIMARY KEY, data TEXT);
+CREATE TABLE IF NOT EXISTS api_tokens(hash TEXT PRIMARY KEY, uid TEXT, kind TEXT, expires BIGINT);
+CREATE TABLE IF NOT EXISTS restaurants(id TEXT PRIMARY KEY, data TEXT);
+CREATE TABLE IF NOT EXISTS dishes(id TEXT PRIMARY KEY, data TEXT);
+CREATE TABLE IF NOT EXISTS carts(uid TEXT PRIMARY KEY, version BIGINT, constraints_json TEXT);
+CREATE TABLE IF NOT EXISTS cart_items(uid TEXT, dish TEXT, quantity BIGINT, PRIMARY KEY(uid,dish));
+CREATE TABLE IF NOT EXISTS confirmations(id TEXT PRIMARY KEY, uid TEXT, version BIGINT, digest TEXT, expires BIGINT, second BIGINT, successor TEXT, order_id TEXT);
+CREATE TABLE IF NOT EXISTS orders(id TEXT PRIMARY KEY, uid TEXT, created BIGINT, snapshot TEXT, cancelled BIGINT);
+CREATE TABLE IF NOT EXISTS order_items(order_id TEXT, dish TEXT, price BIGINT, quantity BIGINT);
+CREATE TABLE IF NOT EXISTS order_events(order_id TEXT, state TEXT, at BIGINT, PRIMARY KEY(order_id,state));
+CREATE TABLE IF NOT EXISTS policy_events(uid TEXT, code TEXT, details TEXT, at BIGINT);
+CREATE TABLE IF NOT EXISTS chats(uid TEXT PRIMARY KEY, state TEXT);
