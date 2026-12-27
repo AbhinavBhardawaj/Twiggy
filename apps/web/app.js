@@ -204,7 +204,7 @@ function display(event){
  const {name,result}=event
  if(!name&&result.usage?.calls){
   const u=result.usage
-  const label=(u.mode==='model'?(u.provider==='hosted'?'Hosted model':'Local model'):'Rules used, model '+(u.fallback||'unavailable').replaceAll('_',' '))
+  const label=(u.mode==='model'?(u.provider==='hosted'?'Hosted model':'Local model'):u.fallback==='no_results'?'Model searched, nothing matched':'Rules used, model '+(u.fallback||'unavailable').replaceAll('_',' '))
   const tokens=u.missingUsage?'usage unavailable':(u.inputTokens+u.outputTokens)+' tokens'
   node(messages,'small',label+' / '+u.calls+' calls / '+u.modelMs+' ms / '+tokens)
  }

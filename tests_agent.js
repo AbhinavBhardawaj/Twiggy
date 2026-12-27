@@ -115,3 +115,15 @@ test('text-only MCP clients also receive the full result and the server instruct
  const {content,structuredContent}=(await rpc('tools/call',{name:'search_restaurants',arguments:{query:'dosa',limit:2}})).result
  assert.deepEqual(JSON.parse(content[0].text.split('\n').slice(1).join('\n')),structuredContent)
 })
+test('outside opening hours the result explains itself and offers nothing',async t=>{
+ const {server}=start({clock:()=>Date.parse('2026-01-01T18:30Z')});await once(server,'listening');t.after(()=>server.close())
+ const base='http://127.0.0.1:'+server.address().port
+ const {token}=await post(base,'/api/eval/token',{city:'Bengaluru',diet:'veg',allergens:['peanut']})
+ const x=(await post(base,'/mcp',{jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'search_restaurants',arguments:{query:'dosa'}}},token)).result.structuredContent
+ assert.equal(x.count,0)
+ assert.ok(x.closed_now.count>0)
+ const state={},reply=await turn(base,token,'order a dosa',state,()=>{},null)
+ assert.equal(reply.kind,'alternative')
+ assert.match(reply.message,/closed right now.*IST/)
+ assert.equal(state.offer,undefined)
+})

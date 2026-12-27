@@ -61,6 +61,14 @@ function spend(){
  if(used>=(Number(env.GENIE_LLM_DAILY_CALLS)||500))throw Error('daily_limit')
  used++
 }
+// Optional spacing for free tiers with a low per-minute limit. Used by the evaluations.
+let next=0
+async function throttle(){
+ const gap=Number(env.GENIE_LLM_MIN_INTERVAL_MS)||0,now=Date.now(),wait=gap?Math.max(0,next-now):0
+ next=now+wait+gap
+ if(wait)await new Promise(r=>setTimeout(r,wait))
+ return wait
+}
 async function send(url,body,headers,timeout){
  let r
  try{r=await fetch(url,{method:'POST',redirect:'error',signal:AbortSignal.timeout(timeout),headers:{'Content-Type':'application/json',...headers},body:JSON.stringify(body)})}
@@ -77,6 +85,7 @@ export async function configuredModel(input){
   return {output:x.message?.content,inputTokens:x.prompt_eval_count,outputTokens:x.eval_count}
  }
  spend()
+ let waitedMs=await throttle()
  const body=response_format=>({model:p.model,temperature:0,messages,response_format})
  const auth={Authorization:'Bearer '+env.GENIE_LLM_API_KEY},url=p.url+'/chat/completions'
  let x
@@ -84,9 +93,10 @@ export async function configuredModel(input){
  catch(e){
   if(e.message!=='http_400')throw e
   spend()
+  waitedMs+=await throttle()
   x=await send(url,body({type:'json_object'}),auth,p.timeout)
  }
- return {output:x.choices?.[0]?.message?.content,inputTokens:x.usage?.prompt_tokens,outputTokens:x.usage?.completion_tokens}
+ return {output:x.choices?.[0]?.message?.content,inputTokens:x.usage?.prompt_tokens,outputTokens:x.usage?.completion_tokens,waitedMs}
 }
 export const localModel=configuredModel
 export function metrics(){
@@ -106,7 +116,7 @@ export async function plan({model,usage,state,cart,text,params,call,canAdd,rejec
    let raw
    usage.calls++
    try{raw=await model({...context,tools,matches,format:schema(tools,matches)})}
-   finally{usage.modelMs+=Math.round(performance.now()-start)}
+   finally{usage.modelMs+=Math.round(performance.now()-start-(raw?.waitedMs||0))}
    for(const k of ['inputTokens','outputTokens']){
     if(Number.isSafeInteger(raw[k])&&raw[k]>=0)usage[k]+=raw[k]
     else usage.missingUsage=true

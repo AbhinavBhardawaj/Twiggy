@@ -1,0 +1,49 @@
+name: Model evaluations
+# Manual only. Needs the repository secret GENIE_LLM_API_KEY. Uses synthetic users and no paid billing.
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Model name at the provider
+        default: gemini-3.5-flash-lite
+      interval:
+        description: Milliseconds between model calls
+        default: '4500'
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GENIE_LLM_BASE_URL: https://generativelanguage.googleapis.com/v1beta/openai
+      GENIE_LLM_API_KEY: ${{ secrets.GENIE_LLM_API_KEY }}
+      GENIE_LLM_MODEL: ${{ inputs.model }}
+      GENIE_LLM_MIN_INTERVAL_MS: ${{ inputs.interval }}
+      GENIE_LLM_DAILY_CALLS: '1000'
+      GENIE_LLM_TIMEOUT_MS: '20000'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --ignore-scripts
+      - name: Prove genuine inference
+        run: npm run model:check
+      - name: Forty intents, rules and hybrid
+        run: npm run compare
+      - name: Conversations
+        if: ${{ !cancelled() }}
+        run: npm run conversations -- --model
+      - name: Guardrail ablation
+        if: ${{ !cancelled() }}
+        run: npm run ablation -- --model
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: model-results
+          path: |
+            docs/comparison.json
+            docs/model-results.json
+            docs/conversations-model.json
+            docs/ablation-model.json

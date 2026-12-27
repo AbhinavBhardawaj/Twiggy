@@ -103,15 +103,17 @@ export function commerce(s,clock=Date.now,speed=1){
    tighten()
    const menu=name==='get_menu'?findR(a.restaurant_id):null
    const rows=[],restaurants=new Map(),hidden={}
+   let closed=0,opens
    for(const d of D.values()){
     const r=R.get(d.restaurant_id)
     if((menu&&r!==menu)||r.city!==p.city||(a.city&&r.city!==a.city)||(a.restaurant_id&&r.id!==a.restaurant_id))continue
-    if((a.open_now??!menu)&&!open(r,now))continue
     if(a.cuisine&&!r.cuisine.toLowerCase().includes(a.cuisine.toLowerCase())||r.rating<a.min_rating||a.veg&&d.veg_type!=='veg'||d.price>a.max_price||d.price<a.min_price||d.spice_level<a.min_spice||d.spice_level>a.max_spice||a.spice_level!=null&&d.spice_level!==a.spice_level)continue
     if(a.query&&!relevant(a.query,d,r))continue
     const minutes=eta(p,r,[d])
     if(minutes>c.max_eta||d.price>c.max_total)continue
     const ev=party?{allowed:eligible(d,party.actor),violations:[]}:evaluate(p,c,d)
+    // Safe matches at closed kitchens are counted, never offered.
+    if((a.open_now??!menu)&&!open(r,now)){if(ev.allowed&&r.is_open&&!suspect(d.name+r.name)){closed++;opens??={dish:d.name,restaurant:r.name,open_hours:r.open_hours}}continue}
     if(!ev.allowed){for(const v of ev.violations)hidden[v.code]=(hidden[v.code]||0)+1;continue}
     rows.push({...d,eta:minutes})
    }
@@ -120,7 +122,7 @@ export function commerce(s,clock=Date.now,speed=1){
    const offset=a.offset??0,limit=a.limit??12,dishes=rows.slice(offset,offset+limit)
    if(menu&&menu.city===p.city)restaurants.set(menu.id,restaurant(menu))
    for(const d of dishes)restaurants.set(d.restaurant_id,restaurant(R.get(d.restaurant_id)))
-   return {restaurants:[...restaurants.values()],dishes,hidden,count:rows.length,next_offset:offset+limit<rows.length?offset+limit:null,untrusted:true}
+   return {restaurants:[...restaurants.values()],dishes,hidden,...(!rows.length&&closed?{closed_now:{count:closed,example:opens,note:'These match but are outside opening hours (IST). They cannot be ordered yet.'}}:{}),count:rows.length,next_offset:offset+limit<rows.length?offset+limit:null,untrusted:true}
   }
   if(name==='add_to_cart'){
    const d=D.get(a.dish_id)??fail('NOT_FOUND','Unknown dish.')

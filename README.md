@@ -104,7 +104,7 @@ npm run ablation -- --model
 
 ### Hosted, for the public deployment
 
-Railway cannot reach a laptop. Its trial limit of 1 GB per service is also too small to run Qwen3 0.6B there ([evidence](DECISIONS.md)). Set `GENIE_LLM_BASE_URL`, `GENIE_LLM_API_KEY` and `GENIE_LLM_MODEL` for any OpenAI-compatible https endpoint. For example, Gemini's base URL is `https://generativelanguage.googleapis.com/v1beta/openai`. Use a free-tier key on a project without billing. `GENIE_LLM_DAILY_CALLS` caps usage, and every failure or limit falls back to rules. Free tiers may use prompts to improve their products, so keep to fictional details. Set `EVAL_PACE_MS` to slow the evaluations below a per-minute limit.
+Railway cannot reach a laptop. Its trial limit of 1 GB per service is also too small to run Qwen3 0.6B there ([evidence](DECISIONS.md)). Set `GENIE_LLM_BASE_URL`, `GENIE_LLM_API_KEY` and `GENIE_LLM_MODEL` for any OpenAI-compatible https endpoint. For example, Gemini's base URL is `https://generativelanguage.googleapis.com/v1beta/openai`. Use a free-tier key on a project without billing. `GENIE_LLM_DAILY_CALLS` caps usage, and every failure or limit falls back to rules. Free tiers may use prompts to improve their products, so keep to fictional details. The manual **Model evaluations** workflow in GitHub Actions runs every model evaluation with a `GENIE_LLM_API_KEY` repository secret. `GENIE_LLM_MIN_INTERVAL_MS` spaces the calls to stay under a per-minute limit.
 
 ### How it is constrained
 
@@ -130,7 +130,7 @@ The recorded run used local HTTP, SQLite and deterministic ranking with a fixed 
 <!--results-->
 |Passed|Passed where available|Violations|Calls / task|p50|p95|Tokens / task|USD / task|Extra probes|
 |---|---|---|---|---|---|---|---|---|
-|34/40|34/34|0|5.35|11 ms|19 ms|0|0|3/3|
+|34/40|34/34|0|5.35|15 ms|28 ms|0|0|3/3|
 <!--end-->
 
 [Raw results and tool traces](docs/results.json) · [Failure and fix](docs/EVAL_FAILURE.md) · [Dataset audit](docs/DATA_NOTES.md)

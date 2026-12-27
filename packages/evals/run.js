@@ -12,13 +12,11 @@ if(comparing&&!provider())throw Error('Set GENIE_LOCAL_MODEL, or the three GENIE
 const now=Date.parse('2026-01-01T13:00:00Z')
 const read=x=>JSON.parse(fs.readFileSync('twiggy_genie_v1/'+x+'.json','utf8'))
 const catalogue=read('dishes'),venues=new Map(read('restaurants').map(r=>[r.id,r]))
-const pace=Number(process.env.EVAL_PACE_MS)||0
 const {server,s,c}=start({clock:()=>Date.parse('2026-01-01T13:00:00Z')})
 await once(server,'listening')
 const base='http://127.0.0.1:'+server.address().port,rows=[]
 try{
  for(const task of JSON.parse(fs.readFileSync('twiggy_genie_v1/intents.json'))){
-  if(comparing&&pace)await new Promise(r=>setTimeout(r,pace))
   const startTime=performance.now()
   const {token}=await post(base,'/api/eval/token',task.profile)
   const uid=await c.auth(token),state={},trace=[],turns=[],usage=[]
@@ -110,6 +108,8 @@ try{
   summary.outputTokens=all.reduce((n,u)=>n+u.outputTokens,0)
   const calls=all.filter(u=>u.calls)
   summary.modelMsPerTurn=calls.length?Math.round(calls.reduce((n,u)=>n+u.modelMs,0)/calls.length):null
+  // Spacing between calls inflates task latency, so use modelMsPerTurn in that case.
+  summary.throttled=!!process.env.GENIE_LLM_MIN_INTERVAL_MS
   Object.assign(summary,{provider:provider().kind,model:provider().model})
   fs.writeFileSync('docs/model-results.json',JSON.stringify({summary,rows,adversarial,recovery},null,2))
   console.log(summary)

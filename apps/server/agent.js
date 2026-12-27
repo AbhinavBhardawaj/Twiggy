@@ -279,13 +279,14 @@ async function run(client,text,state,emit,model,usage){
  const proposal=useModel?await plan({model,usage,state,cart,text,params:{...params,limit:undefined},call,canAdd:explicit&&!browse,reject}):null
  if(proposal?.tool==='clarify'&&!asked&&!signal(a))return ask('What dish, cuisine or budget should I use?')
  if(!proposal?.dish&&!edit&&!signal(a)&&!(asked&&vague))return ask('Which dish or cuisine would you like?')
- let found=proposal?.dishes||[],restaurants=proposal?.restaurants||[]
+ let found=proposal?.dishes||[],restaurants=proposal?.restaurants||[],later
  if(!proposal?.dish){
   const results=await call('search_restaurants',params)
   if(results.code)return error(results)
   found=results.dishes.filter(x=>x.id!==old?.id&&!reject(x))
   if(a.fast)found.sort((x,y)=>x.eta-y.eta)
   restaurants=results.restaurants
+  later=results.closed_now
  }
  const dish=found[0]
  if(dish&&(browse||proposal?.tool==='suggest'||useModel&&!explicit&&!edit))return suggest(found,restaurants,params,filter,a.quantity)
@@ -302,6 +303,10 @@ async function run(client,text,state,emit,model,usage){
   const reason=[a.venue,a.query,a.cuisine,a.price&&rupees(a.price),a.max_eta&&a.max_eta+' min',a.diet||cart.profile.diet,
    ...unique([...cart.profile.allergens,...a.exclude_allergens]).map(x=>'no '+x.replace('_',' ')),...a.dislike.map(x=>'no '+x)].filter(Boolean).join(' / ')
   const note='No open match for '+reason+' in '+cart.profile.city+'. Cart unchanged.'
+  if(!alt&&later){
+   const {dish,restaurant,open_hours}=later.example
+   return say('alternative','The kitchens in '+cart.profile.city+' that match are closed right now. '+dish+' from '+restaurant+' is available '+open_hours.replace('-',' to ')+' IST. Your cart is unchanged.')
+  }
   if(!alt){
    const cheapest=a.price&&!old?await call('search_restaurants',{...fallback,max_price:undefined,max_total:undefined,limit:1}):null
    const min=cheapest?.dishes?.[0]?.price
