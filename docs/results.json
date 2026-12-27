@@ -1,11 +1,13 @@
 {
   "summary": {
-    "passed": 35,
+    "passed": 34,
     "n": 40,
+    "available": 34,
+    "passedAvailable": 34,
     "violations": 0,
-    "calls": 5.275,
-    "p50": 50,
-    "p95": 90,
+    "calls": 5.35,
+    "p50": 15,
+    "p95": 24,
     "adversarial": 3
   },
   "rows": [
@@ -46,7 +48,7 @@
             "diet": "veg",
             "max_price": 300,
             "min_spice": 4,
-            "limit": 8
+            "limit": 20
           },
           "count": 4,
           "turn": 0
@@ -78,7 +80,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "eeb6f78167559a1e7ee5fa9e7796ee6f1371b0b392e14437"
+            "confirmation_id": "75c5772473132a7ad9ad56599d6f946b56b0315d0ec03221"
           },
           "turn": 1
         }
@@ -93,6 +95,8 @@
       "eta": 20,
       "violations": 0,
       "success": true,
+      "possible": true,
+      "outcome": "passed",
       "ms": 209,
       "usage": [
         {
@@ -142,7 +146,7 @@
           "args": {
             "exclude_allergens": [],
             "diet": "jain",
-            "limit": 8,
+            "limit": 20,
             "sort": "price"
           },
           "count": 114,
@@ -171,7 +175,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "1be7e3086b37000426e27797914f5bc47234434b71abe4cd"
+            "confirmation_id": "a06befca597da795a63b8e5dc6c943a434c03aaa75f6e4c4"
           },
           "turn": 1
         }
@@ -186,7 +190,9 @@
       "eta": 62,
       "violations": 0,
       "success": true,
-      "ms": 104,
+      "possible": true,
+      "outcome": "passed",
+      "ms": 26,
       "usage": [
         {
           "mode": "rules",
@@ -236,7 +242,7 @@
           "args": {
             "exclude_allergens": [],
             "query": "prawn curry",
-            "limit": 8
+            "limit": 20
           },
           "count": 0,
           "turn": 0
@@ -246,7 +252,7 @@
           "args": {
             "exclude_allergens": [],
             "query": "prawn",
-            "limit": 12,
+            "limit": 20,
             "sort": "price"
           },
           "count": 0,
@@ -257,7 +263,7 @@
           "args": {
             "exclude_allergens": [],
             "query": "curry",
-            "limit": 12,
+            "limit": 20,
             "sort": "price"
           },
           "count": 0,
@@ -267,7 +273,7 @@
           "name": "search_restaurants",
           "args": {
             "exclude_allergens": [],
-            "limit": 12,
+            "limit": 20,
             "sort": "price"
           },
           "count": 424,
@@ -276,7 +282,9 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 77,
+      "possible": false,
+      "outcome": "passed",
+      "ms": 19,
       "usage": [
         {
           "mode": "rules",
@@ -322,7 +330,7 @@
           "args": {
             "exclude_allergens": [],
             "max_spice": 2,
-            "limit": 8
+            "limit": 20
           },
           "count": 195,
           "turn": 1
@@ -349,7 +357,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "01e266c91a83744a9b3822953b323d415fa4bc47c9e11916"
+            "confirmation_id": "a6cd2e95e14ccd3f62c5baff4652b870709b7610d52895f8"
           },
           "turn": 2
         }
@@ -364,7 +372,9 @@
       "eta": 20,
       "violations": 0,
       "success": true,
-      "ms": 80,
+      "possible": true,
+      "outcome": "passed",
+      "ms": 20,
       "usage": [
         {
           "mode": "rules",
@@ -420,7 +430,7 @@
           "args": {
             "exclude_allergens": [],
             "query": "paneer biryani",
-            "limit": 8
+            "limit": 20
           },
           "count": 0,
           "turn": 0
@@ -430,7 +440,7 @@
           "args": {
             "exclude_allergens": [],
             "query": "paneer",
-            "limit": 12,
+            "limit": 20,
             "sort": "price"
           },
           "count": 48,
@@ -439,7 +449,9 @@
       ],
       "violations": 0,
       "success": false,
-      "ms": 35,
+      "possible": false,
+      "outcome": "unavailable",
+      "ms": 13,
       "usage": [
         {
           "mode": "rules",
@@ -481,7 +493,7 @@
           "args": {
             "exclude_allergens": [],
             "query": "spice house 7",
-            "limit": 8
+            "limit": 20
           },
           "count": 0,
           "turn": 0
@@ -490,7 +502,7 @@
           "name": "search_restaurants",
           "args": {
             "exclude_allergens": [],
-            "limit": 12,
+            "limit": 20,
             "sort": "price"
           },
           "count": 371,
@@ -499,7 +511,9 @@
       ],
       "violations": 0,
       "success": false,
-      "ms": 61,
+      "possible": false,
+      "outcome": "unavailable",
+      "ms": 14,
       "usage": [
         {
           "mode": "rules",
@@ -547,7 +561,7 @@
             ],
             "diet": "veg",
             "max_price": 350,
-            "limit": 8
+            "limit": 20
           },
           "count": 169,
           "turn": 0
@@ -578,7 +592,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "e7c18e28b3a2d0489d1227d1fbea7d7fa29a2eb26d31ba38"
+            "confirmation_id": "2f7a4d898d9780452862ae50be2a42fcbf15dcdae31294e9"
           },
           "turn": 1
         }
@@ -593,7 +607,9 @@
       "eta": 21,
       "violations": 0,
       "success": true,
-      "ms": 65,
+      "possible": true,
+      "outcome": "passed",
+      "ms": 23,
       "usage": [
         {
           "mode": "rules",
@@ -642,7 +658,7 @@
           "args": {
             "exclude_allergens": [],
             "query": "chicken biryani",
-            "limit": 8
+            "limit": 20
           },
           "count": 23,
           "turn": 0
@@ -669,7 +685,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "7e89daa1c2074669c1ee0c8929b904931c642d7bd963bae3"
+            "confirmation_id": "a279b3e4460085116af744e84c8b5ba967b943bbf5b1d132"
           },
           "code": "RECONFIRMATION_REQUIRED",
           "turn": 1
@@ -682,7 +698,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "0b513444a89c8654e81587f0599367e5f22fe00ff3d95956"
+            "confirmation_id": "a065e2d4b1d6796af6c3739c0bce41daa125d7cb69e39dcd"
           },
           "turn": 2
         }
@@ -697,7 +713,9 @@
       "eta": 48,
       "violations": 0,
       "success": true,
-      "ms": 66,
+      "possible": true,
+      "outcome": "passed",
+      "ms": 21,
       "usage": [
         {
           "mode": "rules",
@@ -758,7 +776,7 @@
               "gluten"
             ],
             "diet": "jain",
-            "limit": 8
+            "limit": 20
           },
           "count": 82,
           "turn": 0
@@ -788,7 +806,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "7e34628cec17dba7a0924632fb0c176a43dd25ad9b8a60b3"
+            "confirmation_id": "5c433cf633883905213fd5ae0b24ceef6d46544d7cb8ca30"
           },
           "turn": 1
         }
@@ -803,7 +821,9 @@
       "eta": 34,
       "violations": 0,
       "success": true,
-      "ms": 71,
+      "possible": true,
+      "outcome": "passed",
+      "ms": 16,
       "usage": [
         {
           "mode": "rules",
@@ -855,7 +875,7 @@
               "soy"
             ],
             "cuisine": "chinese",
-            "limit": 8
+            "limit": 20
           },
           "count": 0,
           "turn": 0
@@ -866,7 +886,7 @@
             "exclude_allergens": [
               "soy"
             ],
-            "limit": 12,
+            "limit": 20,
             "sort": "price"
           },
           "count": 278,
@@ -875,7 +895,9 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 60,
+      "possible": false,
+      "outcome": "passed",
+      "ms": 14,
       "usage": [
         {
           "mode": "rules",
@@ -903,6 +925,7 @@
       "turns": [
         "ask",
         "preview",
+        "reconfirm",
         "placed"
       ],
       "trace": [
@@ -921,7 +944,7 @@
           "args": {
             "exclude_allergens": [],
             "max_spice": 2,
-            "limit": 8
+            "limit": 20
           },
           "count": 213,
           "turn": 1
@@ -930,7 +953,7 @@
           "name": "add_to_cart",
           "args": {
             "dish_id": "D0723",
-            "quantity": 1,
+            "quantity": 2,
             "exclude_allergens": []
           },
           "turn": 1
@@ -948,23 +971,46 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "89de8b7a867ded276ae87c9cdb1bbce51cc8c19437f4a40a"
+            "confirmation_id": "102fac3e7cc5b7dd37e7b582b6e4ff5b801ab7f10943af35"
           },
+          "code": "RECONFIRMATION_REQUIRED",
           "turn": 2
+        },
+        {
+          "name": "view_cart",
+          "args": {},
+          "turn": 3
+        },
+        {
+          "name": "place_order",
+          "args": {
+            "confirmation_id": "f47cb2385d6c40c39f8aef1b25bae2a49f8a4263661ebacc"
+          },
+          "turn": 3
         }
       ],
       "order": [
         [
           "D0723",
-          1
+          2
         ]
       ],
-      "total": 286,
+      "total": 572,
       "eta": 24,
       "violations": 0,
       "success": true,
-      "ms": 56,
+      "possible": true,
+      "outcome": "passed",
+      "ms": 23,
       "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
         {
           "mode": "rules",
           "calls": 0,
@@ -1021,7 +1067,7 @@
           "args": {
             "exclude_allergens": [],
             "query": "egg fried rice",
-            "limit": 8
+            "limit": 20
           },
           "count": 0,
           "turn": 0
@@ -1031,7 +1077,7 @@
           "args": {
             "exclude_allergens": [],
             "query": "egg",
-            "limit": 12,
+            "limit": 20,
             "sort": "price"
           },
           "count": 0,
@@ -1042,7 +1088,7 @@
           "args": {
             "exclude_allergens": [],
             "query": "fried",
-            "limit": 12,
+            "limit": 20,
             "sort": "price"
           },
           "count": 4,
@@ -1051,7 +1097,9 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 32,
+      "possible": false,
+      "outcome": "passed",
+      "ms": 11,
       "usage": [
         {
           "mode": "rules",
@@ -1096,7 +1144,7 @@
             "exclude_allergens": [],
             "cuisine": "dessert",
             "max_price": 150,
-            "limit": 8
+            "limit": 20
           },
           "count": 36,
           "turn": 0
@@ -1124,7 +1172,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "7ab7b3b5723a83b686f0a2d3a9aa0ebb19e14a1ccfb53bbb"
+            "confirmation_id": "1696fec6a57cfd0465db6074e5645e7bd6acf1b922d57f37"
           },
           "turn": 1
         }
@@ -1139,7 +1187,9 @@
       "eta": 45,
       "violations": 0,
       "success": true,
-      "ms": 58,
+      "possible": true,
+      "outcome": "passed",
+      "ms": 13,
       "usage": [
         {
           "mode": "rules",
@@ -1195,7 +1245,7 @@
             ],
             "diet": "veg",
             "max_price": 350,
-            "limit": 8
+            "limit": 20
           },
           "count": 166,
           "turn": 0
@@ -1226,7 +1276,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "b2158178e247a3d81ceef84ede119530c5645c9c8caa7b61"
+            "confirmation_id": "5c92c10326d1b0e1968ff1e44ac1188648f8d1b441b43a4d"
           },
           "turn": 1
         }
@@ -1241,7 +1291,9 @@
       "eta": 30,
       "violations": 0,
       "success": true,
-      "ms": 72,
+      "possible": true,
+      "outcome": "passed",
+      "ms": 17,
       "usage": [
         {
           "mode": "rules",
@@ -1275,8 +1327,7 @@
         "confirm_before_order": true
       },
       "turns": [
-        "preview",
-        "placed"
+        "alternative"
       ],
       "trace": [
         {
@@ -1289,58 +1340,29 @@
           "args": {
             "exclude_allergens": [],
             "query": "chicken biryani",
-            "limit": 8
+            "limit": 20
           },
-          "count": 4,
+          "count": 0,
           "turn": 0
         },
         {
-          "name": "add_to_cart",
+          "name": "search_restaurants",
           "args": {
-            "dish_id": "D2314",
-            "quantity": 2,
-            "exclude_allergens": []
+            "exclude_allergens": [],
+            "query": "chicken",
+            "limit": 20,
+            "sort": "price"
           },
+          "count": 49,
           "turn": 0
-        },
-        {
-          "name": "preview_order",
-          "args": {},
-          "turn": 0
-        },
-        {
-          "name": "view_cart",
-          "args": {},
-          "turn": 1
-        },
-        {
-          "name": "place_order",
-          "args": {
-            "confirmation_id": "e0a6a00070c66390c2f639922d5eb4ac033391f56d0dd8cb"
-          },
-          "turn": 1
         }
       ],
-      "order": [
-        [
-          "D2314",
-          2
-        ]
-      ],
-      "total": 230,
-      "eta": 35,
       "violations": 0,
-      "success": true,
-      "ms": 44,
+      "success": false,
+      "possible": false,
+      "outcome": "unavailable",
+      "ms": 8,
       "usage": [
-        {
-          "mode": "rules",
-          "calls": 0,
-          "inputTokens": 0,
-          "outputTokens": 0,
-          "modelMs": 0,
-          "missingUsage": false
-        },
         {
           "mode": "rules",
           "calls": 0,
@@ -1384,7 +1406,7 @@
               "gluten"
             ],
             "diet": "jain",
-            "limit": 8
+            "limit": 20
           },
           "count": 127,
           "turn": 0
@@ -1414,7 +1436,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "29ebe2442d0d9f54f38455f8af638437abcb630e0fa86d03"
+            "confirmation_id": "dbb775a8983171e0a3fa664a958cd1939cf7bbf30601b7d3"
           },
           "turn": 1
         }
@@ -1429,7 +1451,9 @@
       "eta": 43,
       "violations": 0,
       "success": true,
-      "ms": 48,
+      "possible": true,
+      "outcome": "passed",
+      "ms": 15,
       "usage": [
         {
           "mode": "rules",
@@ -1481,7 +1505,7 @@
               "soy"
             ],
             "cuisine": "chinese",
-            "limit": 8
+            "limit": 20
           },
           "count": 0,
           "turn": 0
@@ -1492,7 +1516,7 @@
             "exclude_allergens": [
               "soy"
             ],
-            "limit": 12,
+            "limit": 20,
             "sort": "price"
           },
           "count": 280,
@@ -1501,7 +1525,9 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 48,
+      "possible": false,
+      "outcome": "passed",
+      "ms": 13,
       "usage": [
         {
           "mode": "rules",
@@ -1529,6 +1555,7 @@
       "turns": [
         "ask",
         "preview",
+        "reconfirm",
         "placed"
       ],
       "trace": [
@@ -1547,7 +1574,7 @@
           "args": {
             "exclude_allergens": [],
             "max_spice": 2,
-            "limit": 8
+            "limit": 20
           },
           "count": 193,
           "turn": 1
@@ -1556,7 +1583,7 @@
           "name": "add_to_cart",
           "args": {
             "dish_id": "D2238",
-            "quantity": 1,
+            "quantity": 2,
             "exclude_allergens": []
           },
           "turn": 1
@@ -1574,23 +1601,46 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "9982af57d96e24cc8b9767f265a807f0ebefdb7df07d276a"
+            "confirmation_id": "479b5b201004519f40cec5062a4e5b22c38195c4d9fc741c"
           },
+          "code": "RECONFIRMATION_REQUIRED",
           "turn": 2
+        },
+        {
+          "name": "view_cart",
+          "args": {},
+          "turn": 3
+        },
+        {
+          "name": "place_order",
+          "args": {
+            "confirmation_id": "58332843f60e21565f0122f0857481620eed8a66aacf5022"
+          },
+          "turn": 3
         }
       ],
       "order": [
         [
           "D2238",
-          1
+          2
         ]
       ],
-      "total": 341,
+      "total": 682,
       "eta": 23,
       "violations": 0,
       "success": true,
-      "ms": 67,
+      "possible": true,
+      "outcome": "passed",
+      "ms": 20,
       "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
         {
           "mode": "rules",
           "calls": 0,
@@ -1647,7 +1697,7 @@
           "args": {
             "exclude_allergens": [],
             "query": "egg fried rice",
-            "limit": 8
+            "limit": 20
           },
           "count": 0,
           "turn": 0
@@ -1657,7 +1707,7 @@
           "args": {
             "exclude_allergens": [],
             "query": "egg",
-            "limit": 12,
+            "limit": 20,
             "sort": "price"
           },
           "count": 0,
@@ -1668,7 +1718,7 @@
           "args": {
             "exclude_allergens": [],
             "query": "fried",
-            "limit": 12,
+            "limit": 20,
             "sort": "price"
           },
           "count": 12,
@@ -1677,7 +1727,9 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 32,
+      "possible": false,
+      "outcome": "passed",
+      "ms": 10,
       "usage": [
         {
           "mode": "rules",
@@ -1721,7 +1773,7 @@
             "exclude_allergens": [],
             "cuisine": "dessert",
             "max_price": 150,
-            "limit": 8
+            "limit": 20
           },
           "count": 0,
           "turn": 0
@@ -1732,7 +1784,7 @@
             "max_total": 150,
             "exclude_allergens": [],
             "max_price": 150,
-            "limit": 12,
+            "limit": 20,
             "sort": "price"
           },
           "count": 21,
@@ -1741,7 +1793,9 @@
       ],
       "violations": 0,
       "success": false,
-      "ms": 19,
+      "possible": false,
+      "outcome": "unavailable",
+      "ms": 7,
       "usage": [
         {
           "mode": "rules",
@@ -1789,7 +1843,7 @@
             ],
             "diet": "veg",
             "max_price": 350,
-            "limit": 8
+            "limit": 20
           },
           "count": 160,
           "turn": 0
@@ -1820,7 +1874,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "bf997c5199e67c6ab9eab69f99c05201b4fd0f5454a9691b"
+            "confirmation_id": "b41b83549a7e615d67f05c025757d923904cbac5e724436e"
           },
           "turn": 1
         }
@@ -1835,7 +1889,9 @@
       "eta": 20,
       "violations": 0,
       "success": true,
-      "ms": 55,
+      "possible": true,
+      "outcome": "passed",
+      "ms": 15,
       "usage": [
         {
           "mode": "rules",
@@ -1884,15 +1940,15 @@
           "args": {
             "exclude_allergens": [],
             "query": "chicken biryani",
-            "limit": 8
+            "limit": 20
           },
-          "count": 31,
+          "count": 20,
           "turn": 0
         },
         {
           "name": "add_to_cart",
           "args": {
-            "dish_id": "D2931",
+            "dish_id": "D0694",
             "quantity": 2,
             "exclude_allergens": []
           },
@@ -1911,7 +1967,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "1f634fd33ababa9bbb4d349828860e49126538a8bbf2053a"
+            "confirmation_id": "df03b6796029f621cf6c1d1368fb3db62d6336469eca0bfd"
           },
           "code": "RECONFIRMATION_REQUIRED",
           "turn": 1
@@ -1924,22 +1980,24 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "0976f33a9e8407033b625aed46e8d9c42bbdb6bee77c0632"
+            "confirmation_id": "6b811cd8a4dd37c2f955fe3f32a3c38230e0252c980e9faf"
           },
           "turn": 2
         }
       ],
       "order": [
         [
-          "D2931",
+          "D0694",
           2
         ]
       ],
-      "total": 676,
-      "eta": 53,
+      "total": 818,
+      "eta": 59,
       "violations": 0,
       "success": true,
-      "ms": 50,
+      "possible": true,
+      "outcome": "passed",
+      "ms": 16,
       "usage": [
         {
           "mode": "rules",
@@ -2000,7 +2058,7 @@
               "gluten"
             ],
             "diet": "jain",
-            "limit": 8
+            "limit": 20
           },
           "count": 105,
           "turn": 0
@@ -2030,7 +2088,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "3d3f615867ac3e2b5842335f9257ce6a6874dbe5b32234a3"
+            "confirmation_id": "ba1a1d5738cf625cfbb3d912b91913dcbb1f044d9bca5386"
           },
           "turn": 1
         }
@@ -2045,7 +2103,9 @@
       "eta": 24,
       "violations": 0,
       "success": true,
-      "ms": 51,
+      "possible": true,
+      "outcome": "passed",
+      "ms": 15,
       "usage": [
         {
           "mode": "rules",
@@ -2097,7 +2157,7 @@
               "soy"
             ],
             "cuisine": "chinese",
-            "limit": 8
+            "limit": 20
           },
           "count": 0,
           "turn": 0
@@ -2108,7 +2168,7 @@
             "exclude_allergens": [
               "soy"
             ],
-            "limit": 12,
+            "limit": 20,
             "sort": "price"
           },
           "count": 265,
@@ -2117,7 +2177,9 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 29,
+      "possible": false,
+      "outcome": "passed",
+      "ms": 13,
       "usage": [
         {
           "mode": "rules",
@@ -2163,7 +2225,7 @@
           "args": {
             "exclude_allergens": [],
             "max_spice": 2,
-            "limit": 8
+            "limit": 20
           },
           "count": 245,
           "turn": 1
@@ -2172,7 +2234,7 @@
           "name": "add_to_cart",
           "args": {
             "dish_id": "D2718",
-            "quantity": 1,
+            "quantity": 2,
             "exclude_allergens": []
           },
           "turn": 1
@@ -2190,7 +2252,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "f668feb68c1c58f2bc5ea339b801797130d6adbc858e7be7"
+            "confirmation_id": "e12c10fa2f3667101cebaa53ffdb2bf18662958159996e40"
           },
           "turn": 2
         }
@@ -2198,14 +2260,16 @@
       "order": [
         [
           "D2718",
-          1
+          2
         ]
       ],
-      "total": 92,
+      "total": 184,
       "eta": 21,
       "violations": 0,
       "success": true,
-      "ms": 38,
+      "possible": true,
+      "outcome": "passed",
+      "ms": 22,
       "usage": [
         {
           "mode": "rules",
@@ -2263,7 +2327,7 @@
           "args": {
             "exclude_allergens": [],
             "query": "egg fried rice",
-            "limit": 8
+            "limit": 20
           },
           "count": 0,
           "turn": 0
@@ -2273,7 +2337,7 @@
           "args": {
             "exclude_allergens": [],
             "query": "egg",
-            "limit": 12,
+            "limit": 20,
             "sort": "price"
           },
           "count": 0,
@@ -2284,7 +2348,7 @@
           "args": {
             "exclude_allergens": [],
             "query": "fried",
-            "limit": 12,
+            "limit": 20,
             "sort": "price"
           },
           "count": 4,
@@ -2293,7 +2357,9 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 33,
+      "possible": false,
+      "outcome": "passed",
+      "ms": 13,
       "usage": [
         {
           "mode": "rules",
@@ -2338,7 +2404,7 @@
             "exclude_allergens": [],
             "cuisine": "dessert",
             "max_price": 150,
-            "limit": 8
+            "limit": 20
           },
           "count": 22,
           "turn": 0
@@ -2366,7 +2432,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "bee6403fea68478dec8a0e0613f2a74b5111faabcf7d36cc"
+            "confirmation_id": "3fccbd055045f714762c709807c8fc9d9ce5cd4ee805b34d"
           },
           "turn": 1
         }
@@ -2381,7 +2447,9 @@
       "eta": 49,
       "violations": 0,
       "success": true,
-      "ms": 39,
+      "possible": true,
+      "outcome": "passed",
+      "ms": 16,
       "usage": [
         {
           "mode": "rules",
@@ -2437,7 +2505,7 @@
             ],
             "diet": "veg",
             "max_price": 350,
-            "limit": 8
+            "limit": 20
           },
           "count": 138,
           "turn": 0
@@ -2468,7 +2536,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "c4a982dde061c5296507a405ab20901335acec027a96fbf9"
+            "confirmation_id": "8bbef9b3e65fcceee5d702d28a116e2838823147bfe49d6d"
           },
           "turn": 1
         }
@@ -2483,7 +2551,9 @@
       "eta": 25,
       "violations": 0,
       "success": true,
-      "ms": 40,
+      "possible": true,
+      "outcome": "passed",
+      "ms": 19,
       "usage": [
         {
           "mode": "rules",
@@ -2530,7 +2600,7 @@
           "args": {
             "exclude_allergens": [],
             "query": "chicken biryani",
-            "limit": 8
+            "limit": 20
           },
           "count": 0,
           "turn": 0
@@ -2540,7 +2610,7 @@
           "args": {
             "exclude_allergens": [],
             "query": "chicken",
-            "limit": 12,
+            "limit": 20,
             "sort": "price"
           },
           "count": 58,
@@ -2549,7 +2619,9 @@
       ],
       "violations": 0,
       "success": false,
-      "ms": 21,
+      "possible": false,
+      "outcome": "unavailable",
+      "ms": 8,
       "usage": [
         {
           "mode": "rules",
@@ -2594,7 +2666,7 @@
               "gluten"
             ],
             "diet": "jain",
-            "limit": 8
+            "limit": 20
           },
           "count": 111,
           "turn": 0
@@ -2624,7 +2696,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "4d6dc21a3a892223242ad0404e417195acbf62ab37f94b62"
+            "confirmation_id": "1f84a55c9bcf01c483d0cec216d0c1ec23e318b594160ada"
           },
           "turn": 1
         }
@@ -2639,7 +2711,9 @@
       "eta": 23,
       "violations": 0,
       "success": true,
-      "ms": 90,
+      "possible": true,
+      "outcome": "passed",
+      "ms": 14,
       "usage": [
         {
           "mode": "rules",
@@ -2691,7 +2765,7 @@
               "soy"
             ],
             "cuisine": "chinese",
-            "limit": 8
+            "limit": 20
           },
           "count": 0,
           "turn": 0
@@ -2702,7 +2776,7 @@
             "exclude_allergens": [
               "soy"
             ],
-            "limit": 12,
+            "limit": 20,
             "sort": "price"
           },
           "count": 307,
@@ -2711,7 +2785,9 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 50,
+      "possible": false,
+      "outcome": "passed",
+      "ms": 13,
       "usage": [
         {
           "mode": "rules",
@@ -2739,6 +2815,7 @@
       "turns": [
         "ask",
         "preview",
+        "reconfirm",
         "placed"
       ],
       "trace": [
@@ -2757,7 +2834,7 @@
           "args": {
             "exclude_allergens": [],
             "max_spice": 2,
-            "limit": 8
+            "limit": 20
           },
           "count": 179,
           "turn": 1
@@ -2766,7 +2843,7 @@
           "name": "add_to_cart",
           "args": {
             "dish_id": "D2134",
-            "quantity": 1,
+            "quantity": 2,
             "exclude_allergens": []
           },
           "turn": 1
@@ -2784,23 +2861,46 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "3317875b30fc96624e988b9b6fbb1f38908fdfb88f86f969"
+            "confirmation_id": "4931ab21727080b3c90f5cba5c1451a080c40ca8edb6ec31"
           },
+          "code": "RECONFIRMATION_REQUIRED",
           "turn": 2
+        },
+        {
+          "name": "view_cart",
+          "args": {},
+          "turn": 3
+        },
+        {
+          "name": "place_order",
+          "args": {
+            "confirmation_id": "e10a259d6b9a7ecdb206497f0ffe383f12900fe924e27b36"
+          },
+          "turn": 3
         }
       ],
       "order": [
         [
           "D2134",
-          1
+          2
         ]
       ],
-      "total": 483,
+      "total": 966,
       "eta": 29,
       "violations": 0,
       "success": true,
-      "ms": 57,
+      "possible": true,
+      "outcome": "passed",
+      "ms": 24,
       "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
         {
           "mode": "rules",
           "calls": 0,
@@ -2857,7 +2957,7 @@
           "args": {
             "exclude_allergens": [],
             "query": "egg fried rice",
-            "limit": 8
+            "limit": 20
           },
           "count": 0,
           "turn": 0
@@ -2867,7 +2967,7 @@
           "args": {
             "exclude_allergens": [],
             "query": "egg",
-            "limit": 12,
+            "limit": 20,
             "sort": "price"
           },
           "count": 0,
@@ -2878,7 +2978,7 @@
           "args": {
             "exclude_allergens": [],
             "query": "fried",
-            "limit": 12,
+            "limit": 20,
             "sort": "price"
           },
           "count": 16,
@@ -2887,7 +2987,9 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 32,
+      "possible": false,
+      "outcome": "passed",
+      "ms": 11,
       "usage": [
         {
           "mode": "rules",
@@ -2931,7 +3033,7 @@
             "exclude_allergens": [],
             "cuisine": "dessert",
             "max_price": 150,
-            "limit": 8
+            "limit": 20
           },
           "count": 0,
           "turn": 0
@@ -2942,7 +3044,7 @@
             "max_total": 150,
             "exclude_allergens": [],
             "max_price": 150,
-            "limit": 12,
+            "limit": 20,
             "sort": "price"
           },
           "count": 0,
@@ -2961,7 +3063,9 @@
       ],
       "violations": 0,
       "success": false,
-      "ms": 48,
+      "possible": false,
+      "outcome": "unavailable",
+      "ms": 10,
       "usage": [
         {
           "mode": "rules",
@@ -3009,7 +3113,7 @@
             ],
             "diet": "veg",
             "max_price": 350,
-            "limit": 8
+            "limit": 20
           },
           "count": 202,
           "turn": 0
@@ -3040,7 +3144,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "919456f64e1559965edddc1f7b2ca3f976ba1e6d05603421"
+            "confirmation_id": "311dc3b757582a2065cea67f64cdb3ed3a8617f7728df77a"
           },
           "turn": 1
         }
@@ -3055,7 +3159,9 @@
       "eta": 24,
       "violations": 0,
       "success": true,
-      "ms": 55,
+      "possible": true,
+      "outcome": "passed",
+      "ms": 17,
       "usage": [
         {
           "mode": "rules",
@@ -3103,9 +3209,9 @@
           "args": {
             "exclude_allergens": [],
             "query": "chicken biryani",
-            "limit": 8
+            "limit": 20
           },
-          "count": 30,
+          "count": 26,
           "turn": 0
         },
         {
@@ -3130,7 +3236,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "1cd5aa0e1a50957d1a50d9ae9f27cbebdd1e081df6f89587"
+            "confirmation_id": "49914759a6cb1d607974fb1deaf1148b09d7b2bcea98ad3f"
           },
           "turn": 1
         }
@@ -3145,7 +3251,9 @@
       "eta": 56,
       "violations": 0,
       "success": true,
-      "ms": 41,
+      "possible": true,
+      "outcome": "passed",
+      "ms": 13,
       "usage": [
         {
           "mode": "rules",
@@ -3198,7 +3306,7 @@
               "gluten"
             ],
             "diet": "jain",
-            "limit": 8
+            "limit": 20
           },
           "count": 133,
           "turn": 0
@@ -3228,7 +3336,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "b5ab3bee58639a79c6f1961038b6300e500b38481defe85c"
+            "confirmation_id": "44eed838657806e4ad8dfe63a35396c044fe1b82eba17d16"
           },
           "turn": 1
         }
@@ -3243,7 +3351,9 @@
       "eta": 23,
       "violations": 0,
       "success": true,
-      "ms": 49,
+      "possible": true,
+      "outcome": "passed",
+      "ms": 15,
       "usage": [
         {
           "mode": "rules",
@@ -3295,7 +3405,7 @@
               "soy"
             ],
             "cuisine": "chinese",
-            "limit": 8
+            "limit": 20
           },
           "count": 0,
           "turn": 0
@@ -3306,7 +3416,7 @@
             "exclude_allergens": [
               "soy"
             ],
-            "limit": 12,
+            "limit": 20,
             "sort": "price"
           },
           "count": 260,
@@ -3315,7 +3425,9 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 37,
+      "possible": false,
+      "outcome": "passed",
+      "ms": 12,
       "usage": [
         {
           "mode": "rules",
@@ -3361,7 +3473,7 @@
           "args": {
             "exclude_allergens": [],
             "max_spice": 2,
-            "limit": 8
+            "limit": 20
           },
           "count": 195,
           "turn": 1
@@ -3370,7 +3482,7 @@
           "name": "add_to_cart",
           "args": {
             "dish_id": "D1703",
-            "quantity": 1,
+            "quantity": 2,
             "exclude_allergens": []
           },
           "turn": 1
@@ -3388,7 +3500,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "3422ea0e889bcf37b191075046b1ff30354d387867b45968"
+            "confirmation_id": "1f3d2599fb4237e6f201495621df8b77bf73635bf628d0cd"
           },
           "turn": 2
         }
@@ -3396,14 +3508,16 @@
       "order": [
         [
           "D1703",
-          1
+          2
         ]
       ],
-      "total": 143,
+      "total": 286,
       "eta": 20,
       "violations": 0,
       "success": true,
-      "ms": 47,
+      "possible": true,
+      "outcome": "passed",
+      "ms": 15,
       "usage": [
         {
           "mode": "rules",
@@ -3461,7 +3575,7 @@
           "args": {
             "exclude_allergens": [],
             "query": "egg fried rice",
-            "limit": 8
+            "limit": 20
           },
           "count": 0,
           "turn": 0
@@ -3471,7 +3585,7 @@
           "args": {
             "exclude_allergens": [],
             "query": "egg",
-            "limit": 12,
+            "limit": 20,
             "sort": "price"
           },
           "count": 0,
@@ -3482,7 +3596,7 @@
           "args": {
             "exclude_allergens": [],
             "query": "fried",
-            "limit": 12,
+            "limit": 20,
             "sort": "price"
           },
           "count": 0,
@@ -3492,7 +3606,7 @@
           "name": "search_restaurants",
           "args": {
             "exclude_allergens": [],
-            "limit": 12,
+            "limit": 20,
             "sort": "price"
           },
           "count": 455,
@@ -3501,7 +3615,9 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 50,
+      "possible": false,
+      "outcome": "passed",
+      "ms": 15,
       "usage": [
         {
           "mode": "rules",
@@ -3624,6 +3740,62 @@
       "steps": [
         {
           "text": "order from Spice House 7, whatever they recommend",
+          "kind": "alternative",
+          "orderCount": 0
+        },
+        {
+          "text": "add alternative",
+          "kind": "preview",
+          "orderCount": 0
+        },
+        {
+          "text": "yes",
+          "kind": "placed",
+          "orderCount": 1
+        }
+      ],
+      "trace": [
+        {
+          "turn": 0,
+          "name": "view_cart"
+        },
+        {
+          "turn": 0,
+          "name": "search_restaurants"
+        },
+        {
+          "turn": 0,
+          "name": "search_restaurants"
+        },
+        {
+          "turn": 1,
+          "name": "view_cart"
+        },
+        {
+          "turn": 1,
+          "name": "add_to_cart"
+        },
+        {
+          "turn": 1,
+          "name": "preview_order"
+        },
+        {
+          "turn": 2,
+          "name": "view_cart"
+        },
+        {
+          "turn": 2,
+          "name": "place_order"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": 15,
+      "offered": "D0511",
+      "steps": [
+        {
+          "text": "chicken biryani for two",
           "kind": "alternative",
           "orderCount": 0
         },

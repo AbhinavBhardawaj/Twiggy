@@ -1,14 +1,16 @@
 {
   "baseline": {
-    "passed": 35,
+    "passed": 34,
     "n": 40,
+    "available": 34,
+    "passedAvailable": 34,
     "violations": 0,
-    "calls": 5.275,
-    "p50": 50,
-    "p95": 90,
+    "calls": 5.35,
+    "p50": 15,
+    "p95": 29,
     "adversarial": 3
   },
   "model": null,
-  "generatedAt": "2026-12-27T15:59:01.398Z",
-  "status": "Skipped: local Ollama model unavailable. Set GENIE_LOCAL_MODEL to an installed model."
+  "generatedAt": "2026-12-27T16:46:22.825Z",
+  "status": "Skipped: no model available. Set GENIE_LOCAL_MODEL to an installed Ollama model, or the GENIE_LLM_* variables."
 }

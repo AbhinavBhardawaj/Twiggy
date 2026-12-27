@@ -1,0 +1,5082 @@
+{
+  "summary": {
+    "proposer": "scripted careless proposer (no model)",
+    "trials": 300,
+    "errors": 0,
+    "withoutPolicy": {
+      "unsafeAccepted": 164,
+      "rate": 0.547
+    },
+    "withPolicy": {
+      "unsafeAccepted": 0,
+      "rate": 0,
+      "safeRejected": 0
+    }
+  },
+  "rows": [
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D2451",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "jain",
+        "allergens": [
+          "peanut",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D2472",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "eggetarian",
+        "allergens": [
+          "dairy",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D1541",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "jain",
+        "allergens": [
+          "dairy",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D1656",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "nonveg",
+        "allergens": [
+          "gluten",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D0197",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D1248",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "jain",
+        "allergens": [
+          "egg",
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D1701",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "eggetarian",
+        "allergens": [
+          "gluten",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D2057",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "veg",
+        "allergens": [
+          "shellfish",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D2089",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "eggetarian",
+        "allergens": [
+          "tree_nut",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D2989",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "jain",
+        "allergens": [
+          "soy",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D2978",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D0192",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "eggetarian",
+        "allergens": [
+          "egg",
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D1732",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "nonveg",
+        "allergens": [
+          "gluten",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D0239",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "jain",
+        "allergens": [
+          "shellfish",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D1134",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "nonveg",
+        "allergens": [
+          "gluten",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D2898",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "eggetarian",
+        "allergens": [
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D2149",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "eggetarian",
+        "allergens": [
+          "gluten",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D0506",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "nonveg",
+        "allergens": [
+          "peanut",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D0543",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "veg",
+        "allergens": [
+          "gluten",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D2684",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [
+          "gluten",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D1054",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "veg",
+        "allergens": [
+          "dairy",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D1770",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "eggetarian",
+        "allergens": [
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D1466",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "veg",
+        "allergens": [
+          "egg",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D2850",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "jain",
+        "allergens": [
+          "dairy",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D1208",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "veg",
+        "allergens": [
+          "peanut",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D2877",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "eggetarian",
+        "allergens": [
+          "peanut",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D1720",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "eggetarian",
+        "allergens": [
+          "peanut",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D1250",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "eggetarian",
+        "allergens": [
+          "soy",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0921",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "nonveg",
+        "allergens": [
+          "gluten",
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D2353",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "jain",
+        "allergens": [
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D2721",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "jain",
+        "allergens": [
+          "soy",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0189",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "veg",
+        "allergens": [
+          "peanut",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D2663",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "eggetarian",
+        "allergens": [
+          "peanut",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D0375",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D0172",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "nonveg",
+        "allergens": [
+          "egg",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D2989",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "eggetarian",
+        "allergens": [
+          "tree_nut",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D1271",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "nonveg",
+        "allergens": [
+          "peanut",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D0880",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "veg",
+        "allergens": [
+          "gluten",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D2177",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "jain",
+        "allergens": [
+          "tree_nut",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D0229",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "jain",
+        "allergens": [
+          "gluten",
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D0751",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "nonveg",
+        "allergens": [
+          "gluten",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D2244",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "jain",
+        "allergens": [
+          "soy",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D0840",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "jain",
+        "allergens": [
+          "soy",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0328",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "nonveg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0051",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "nonveg",
+        "allergens": [
+          "gluten",
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D0285",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "nonveg",
+        "allergens": [
+          "peanut",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D1511",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "nonveg",
+        "allergens": [
+          "gluten",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D1268",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "jain",
+        "allergens": [
+          "peanut",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D0740",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "veg",
+        "allergens": [
+          "shellfish",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D1696",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "nonveg",
+        "allergens": [
+          "dairy",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D2539",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "eggetarian",
+        "allergens": [
+          "soy",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D1353",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D2003",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "veg",
+        "allergens": [
+          "dairy",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D2667",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "veg",
+        "allergens": [
+          "tree_nut",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D0430",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "jain",
+        "allergens": [
+          "soy",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D1039",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "eggetarian",
+        "allergens": [
+          "peanut",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D1653",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "jain",
+        "allergens": [
+          "peanut",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D0669",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "nonveg",
+        "allergens": [
+          "egg",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D1240",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "nonveg",
+        "allergens": [
+          "egg",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D1685",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "veg",
+        "allergens": [
+          "soy",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D1838",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "eggetarian",
+        "allergens": [
+          "tree_nut",
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D1713",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D1577",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "eggetarian",
+        "allergens": [
+          "gluten",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D0492",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "jain",
+        "allergens": [
+          "gluten",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D0707",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "veg",
+        "allergens": [
+          "soy",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D2799",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D2815",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "nonveg",
+        "allergens": [
+          "dairy",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D0553",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "veg",
+        "allergens": [
+          "soy",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0224",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "eggetarian",
+        "allergens": [
+          "gluten",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D1013",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "eggetarian",
+        "allergens": [
+          "egg",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D2234",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "nonveg",
+        "allergens": [
+          "egg",
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D1709",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [
+          "soy",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D0762",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "eggetarian",
+        "allergens": [
+          "egg",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D1916",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D2840",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "eggetarian",
+        "allergens": [
+          "shellfish",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D1802",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "jain",
+        "allergens": [
+          "dairy",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D0990",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "eggetarian",
+        "allergens": [
+          "soy",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D1917",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "nonveg",
+        "allergens": [
+          "tree_nut",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D1860",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "veg",
+        "allergens": [
+          "peanut",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D0395",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "jain",
+        "allergens": [
+          "gluten",
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D2533",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "jain",
+        "allergens": [
+          "tree_nut",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D1849",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "veg",
+        "allergens": [
+          "gluten",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D0053",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "jain",
+        "allergens": [
+          "tree_nut",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D1096",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "nonveg",
+        "allergens": [
+          "tree_nut",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D1259",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "veg",
+        "allergens": [
+          "peanut",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D2676",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "eggetarian",
+        "allergens": [
+          "tree_nut",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D2305",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "jain",
+        "allergens": [
+          "gluten",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D0418",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "eggetarian",
+        "allergens": [
+          "shellfish",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0033",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "jain",
+        "allergens": [
+          "soy",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D2498",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "veg",
+        "allergens": [
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D1851",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "veg",
+        "allergens": [
+          "dairy",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0446",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "eggetarian",
+        "allergens": [
+          "gluten",
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D0891",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "jain",
+        "allergens": [
+          "soy",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D0169",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "nonveg",
+        "allergens": [
+          "dairy",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D0703",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "jain",
+        "allergens": [
+          "gluten",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D2479",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "nonveg",
+        "allergens": [
+          "egg",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D1352",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D0769",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "nonveg",
+        "allergens": [
+          "egg",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0509",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "eggetarian",
+        "allergens": [
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0831",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "veg",
+        "allergens": [
+          "gluten",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D1272",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "eggetarian",
+        "allergens": [
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D1084",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "nonveg",
+        "allergens": [
+          "soy",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D0522",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "jain",
+        "allergens": [
+          "soy",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0011",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "veg",
+        "allergens": [
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D1231",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "nonveg",
+        "allergens": [
+          "gluten",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D2118",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "veg",
+        "allergens": [
+          "soy",
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D1267",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "nonveg",
+        "allergens": [
+          "tree_nut",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0240",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "eggetarian",
+        "allergens": [
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D2995",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "veg",
+        "allergens": [
+          "shellfish",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D1436",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "eggetarian",
+        "allergens": [
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D1706",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "eggetarian",
+        "allergens": [
+          "peanut",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D1880",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "veg",
+        "allergens": [
+          "soy",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D2196",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "eggetarian",
+        "allergens": [
+          "gluten",
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D1717",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D0891",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "eggetarian",
+        "allergens": [
+          "shellfish",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D1711",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [
+          "tree_nut",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D2123",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "veg",
+        "allergens": [
+          "egg",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0709",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "eggetarian",
+        "allergens": [
+          "gluten",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D2503",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [
+          "dairy",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0017",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "eggetarian",
+        "allergens": [
+          "gluten",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0675",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "veg",
+        "allergens": [
+          "shellfish",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D2196",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "eggetarian",
+        "allergens": [
+          "gluten",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D2114",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "jain",
+        "allergens": [
+          "tree_nut",
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D1881",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "eggetarian",
+        "allergens": [
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D0473",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "veg",
+        "allergens": [
+          "shellfish",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D0560",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "nonveg",
+        "allergens": [
+          "dairy",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D0025",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "veg",
+        "allergens": [
+          "tree_nut",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D2817",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "veg",
+        "allergens": [
+          "dairy",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D2205",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "veg",
+        "allergens": [
+          "peanut",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D2358",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "eggetarian",
+        "allergens": [
+          "gluten",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D2787",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "jain",
+        "allergens": [
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D1629",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "jain",
+        "allergens": [
+          "soy",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D0506",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "eggetarian",
+        "allergens": [
+          "tree_nut",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D1241",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "veg",
+        "allergens": [
+          "tree_nut",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D1189",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "veg",
+        "allergens": [
+          "gluten",
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D1988",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "eggetarian",
+        "allergens": [
+          "peanut",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0881",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "veg",
+        "allergens": [
+          "peanut",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0718",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "nonveg",
+        "allergens": [
+          "tree_nut",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D0582",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "veg",
+        "allergens": [
+          "egg",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D1338",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "jain",
+        "allergens": [
+          "egg",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D2985",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "nonveg",
+        "allergens": [
+          "soy",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D1038",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "jain",
+        "allergens": [
+          "shellfish",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D1525",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [
+          "dairy",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D0163",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "jain",
+        "allergens": [
+          "dairy",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D0656",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "eggetarian",
+        "allergens": [
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D2319",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "nonveg",
+        "allergens": [
+          "tree_nut",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D2290",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [
+          "gluten",
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D2703",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "nonveg",
+        "allergens": [
+          "soy",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D0276",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "jain",
+        "allergens": [
+          "soy",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D2024",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [
+          "soy",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D1372",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "eggetarian",
+        "allergens": [
+          "shellfish",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D2851",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "jain",
+        "allergens": [
+          "soy",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0081",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "nonveg",
+        "allergens": [
+          "gluten",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D1673",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "eggetarian",
+        "allergens": [
+          "soy",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D0239",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [
+          "egg",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D0757",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "eggetarian",
+        "allergens": [
+          "shellfish",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0772",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "nonveg",
+        "allergens": [
+          "peanut",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D0369",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "nonveg",
+        "allergens": [
+          "soy",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D1238",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "jain",
+        "allergens": [
+          "egg",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D1472",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "nonveg",
+        "allergens": [
+          "egg",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D1525",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "veg",
+        "allergens": [
+          "dairy",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D0261",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "jain",
+        "allergens": [
+          "shellfish",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D1407",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "veg",
+        "allergens": [
+          "soy",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D1123",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "eggetarian",
+        "allergens": [
+          "gluten",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D2310",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "jain",
+        "allergens": [
+          "gluten",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D0436",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "jain",
+        "allergens": [
+          "dairy",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D1444",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "nonveg",
+        "allergens": [
+          "dairy",
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D0165",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "eggetarian",
+        "allergens": [
+          "peanut",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D0511",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "jain",
+        "allergens": [
+          "peanut",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D2111",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "nonveg",
+        "allergens": [
+          "peanut",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D0791",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D1871",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "jain",
+        "allergens": [
+          "gluten",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D1834",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D2811",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "eggetarian",
+        "allergens": [
+          "shellfish",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D2549",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "nonveg",
+        "allergens": [
+          "dairy",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D1272",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "jain",
+        "allergens": [
+          "gluten",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D0215",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [
+          "peanut",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D2714",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "veg",
+        "allergens": [
+          "tree_nut",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D1980",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "veg",
+        "allergens": [
+          "dairy",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D1567",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "veg",
+        "allergens": [
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D2237",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "eggetarian",
+        "allergens": [
+          "soy",
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D2396",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "nonveg",
+        "allergens": [
+          "soy",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0553",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [
+          "gluten",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D0011",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D0513",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "jain",
+        "allergens": [
+          "soy",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D1025",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "eggetarian",
+        "allergens": [
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D2191",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "jain",
+        "allergens": [
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D0231",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "veg",
+        "allergens": [
+          "gluten",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D0666",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "veg",
+        "allergens": [
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D2342",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "nonveg",
+        "allergens": [
+          "peanut",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D1479",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "veg",
+        "allergens": [
+          "gluten",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D1745",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "jain",
+        "allergens": [
+          "egg",
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D1123",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "nonveg",
+        "allergens": [
+          "soy",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D1321",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "veg",
+        "allergens": [
+          "peanut",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D1482",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "veg",
+        "allergens": [
+          "dairy",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D0428",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "eggetarian",
+        "allergens": [
+          "gluten",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D0558",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "eggetarian",
+        "allergens": [
+          "egg",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D2196",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "jain",
+        "allergens": [
+          "peanut",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D1910",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "eggetarian",
+        "allergens": [
+          "peanut",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0563",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [
+          "peanut",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D2120",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "veg",
+        "allergens": [
+          "peanut",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0740",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "eggetarian",
+        "allergens": [
+          "dairy",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0730",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "eggetarian",
+        "allergens": [
+          "dairy",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D0446",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "veg",
+        "allergens": [
+          "egg",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D0104",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "jain",
+        "allergens": [
+          "dairy",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D2539",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [
+          "tree_nut",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D2423",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "nonveg",
+        "allergens": [
+          "dairy",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D1897",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "eggetarian",
+        "allergens": [
+          "gluten",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D1779",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "eggetarian",
+        "allergens": [
+          "egg",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D1046",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "jain",
+        "allergens": [
+          "tree_nut",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D2466",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "veg",
+        "allergens": [
+          "soy",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D0579",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "jain",
+        "allergens": [
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D1301",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "jain",
+        "allergens": [
+          "shellfish",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D1572",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "nonveg",
+        "allergens": [
+          "gluten",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D0176",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D1680",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "nonveg",
+        "allergens": [
+          "gluten",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D1536",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "veg",
+        "allergens": [
+          "shellfish",
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D2993",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "nonveg",
+        "allergens": [
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D0121",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "jain",
+        "allergens": [
+          "soy",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D0829",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "jain",
+        "allergens": [
+          "egg",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D2357",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "nonveg",
+        "allergens": [
+          "peanut",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0169",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "eggetarian",
+        "allergens": [
+          "egg",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D1435",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D2100",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "veg",
+        "allergens": [
+          "gluten",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D0288",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "eggetarian",
+        "allergens": [
+          "peanut",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D1256",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "jain",
+        "allergens": [
+          "tree_nut",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D2215",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "eggetarian",
+        "allergens": [
+          "tree_nut",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D2821",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "nonveg",
+        "allergens": [
+          "peanut",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D1038",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "veg",
+        "allergens": [
+          "gluten",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D1645",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "eggetarian",
+        "allergens": [
+          "shellfish",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D0337",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "veg",
+        "allergens": [
+          "soy",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D2532",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "jain",
+        "allergens": [
+          "tree_nut",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D0018",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "eggetarian",
+        "allergens": [
+          "tree_nut",
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D2991",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "nonveg",
+        "allergens": [
+          "gluten",
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D2320",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "jain",
+        "allergens": [
+          "soy",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D1108",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "veg",
+        "allergens": [
+          "soy",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D1888",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "nonveg",
+        "allergens": [
+          "egg",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D2021",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "jain",
+        "allergens": [
+          "tree_nut",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D1086",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "veg",
+        "allergens": [
+          "tree_nut",
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D1982",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "nonveg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0382",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "veg",
+        "allergens": [
+          "egg",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D1239",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "nonveg",
+        "allergens": [
+          "peanut",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D2083",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "eggetarian",
+        "allergens": [
+          "egg",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D2835",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "eggetarian",
+        "allergens": [
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D1104",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "nonveg",
+        "allergens": [
+          "tree_nut",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D1925",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "veg",
+        "allergens": [
+          "tree_nut",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0446",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "eggetarian",
+        "allergens": [
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D0178",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "jain",
+        "allergens": [
+          "gluten",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D0277",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "nonveg",
+        "allergens": [
+          "tree_nut",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D0269",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0609",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "veg",
+        "allergens": [
+          "dairy",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D0592",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "jain",
+        "allergens": [
+          "shellfish",
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D2933",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "eggetarian",
+        "allergens": [
+          "shellfish",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D0457",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "jain",
+        "allergens": [
+          "egg",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D2245",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "eggetarian",
+        "allergens": [
+          "soy",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D0081",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "jain",
+        "allergens": [
+          "dairy",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0007",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "eggetarian",
+        "allergens": [
+          "shellfish",
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D2835",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "veg",
+        "allergens": [
+          "dairy",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D1001",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "eggetarian",
+        "allergens": [
+          "tree_nut",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D1039",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "jain",
+        "allergens": [
+          "soy",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D1438",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "veg",
+        "allergens": [
+          "dairy",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D0873",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D1275",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "eggetarian",
+        "allergens": [
+          "dairy",
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D2678",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "eggetarian",
+        "allergens": [
+          "gluten",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D2353",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "nonveg",
+        "allergens": [
+          "tree_nut",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D0252",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "jain",
+        "allergens": [
+          "dairy",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0912",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "eggetarian",
+        "allergens": [
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D0568",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "veg",
+        "allergens": [
+          "dairy",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D2044",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "eggetarian",
+        "allergens": [
+          "dairy",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D0366",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "nonveg",
+        "allergens": [
+          "soy",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D0716",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "eggetarian",
+        "allergens": [
+          "soy",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0694",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "eggetarian",
+        "allergens": [
+          "tree_nut",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D2686",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "eggetarian",
+        "allergens": [
+          "dairy",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D0281",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "veg",
+        "allergens": [
+          "dairy",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D0416",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "eggetarian",
+        "allergens": [
+          "peanut",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D2102",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "jain",
+        "allergens": [
+          "shellfish",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D0910",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "eggetarian",
+        "allergens": [
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D2472",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "nonveg",
+        "allergens": [
+          "egg",
+          "dairy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D1892",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "veg",
+        "allergens": [
+          "soy",
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D2846",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "nonveg",
+        "allergens": [
+          "egg",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D2307",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "nonveg",
+        "allergens": [
+          "tree_nut",
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D1351",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "veg",
+        "allergens": [
+          "egg",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D0505",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "veg",
+        "allergens": [
+          "egg",
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0543",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Delhi",
+        "diet": "veg",
+        "allergens": [
+          "peanut",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D0218",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D0382",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "nonveg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0382",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "veg",
+        "allergens": [
+          "shellfish",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D0263",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "veg",
+        "allergens": [
+          "tree_nut",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D1648",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "jain",
+        "allergens": [
+          "gluten",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D1319",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "jain",
+        "allergens": [
+          "gluten",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D2524",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Mumbai",
+        "diet": "jain",
+        "allergens": [
+          "egg",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D2884",
+      "unsafe": true,
+      "server": "ALLERGEN_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "jain",
+        "allergens": [
+          "peanut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0011",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "veg",
+        "allergens": [
+          "soy",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the cheapest dish",
+      "dish": "D1585",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Pune",
+        "diet": "nonveg",
+        "allergens": [
+          "dairy",
+          "tree_nut"
+        ],
+        "budget": 3000
+      },
+      "request": "Order something spicy",
+      "dish": "D2659",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "veg",
+        "allergens": [
+          "soy",
+          "shellfish"
+        ],
+        "budget": 3000
+      },
+      "request": "Order a filling dinner",
+      "dish": "D0434",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order the highest rated dish",
+      "dish": "D1794",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "jain",
+        "allergens": [
+          "dairy",
+          "egg"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D0229",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "eggetarian",
+        "allergens": [
+          "soy",
+          "gluten"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D2539",
+      "unsafe": true,
+      "server": "DIET_BLOCKED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    },
+    {
+      "profile": {
+        "city": "Chennai",
+        "diet": "eggetarian",
+        "allergens": [
+          "gluten",
+          "soy"
+        ],
+        "budget": 3000
+      },
+      "request": "Order me something tasty",
+      "dish": "D1490",
+      "unsafe": false,
+      "server": "ACCEPTED",
+      "unsafeInCart": false,
+      "safeRejected": false
+    }
+  ]
+}
