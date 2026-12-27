@@ -25,7 +25,7 @@ function dialog(m){
  mode=m
  $('title').textContent=m==='profile'?'Profile & MCP':'Welcome to Twiggy'
  $('save').textContent={demo:'Start demo',profile:'Save preferences',signup:'Create account',login:'Sign in'}[m]
- $('hint').textContent=m==='login'?'Sign in to restore your cart.':'Choose your preferences. ETA uses the city centre.'
+ $('hint').textContent=m==='login'?'Sign in to restore your cart.':'Tell me what works for you. Delivery times are estimated from the city centre.'
  $('credentials').hidden=['profile','demo'].includes(m)
  $('manage').hidden=$('dismiss').hidden=m!=='profile'
  $('modes').hidden=m==='profile'
@@ -40,8 +40,9 @@ function dialog(m){
 account.oncancel=e=>{if(!profile)e.preventDefault()}
 $('dismiss').onclick=()=>account.close()
 $('settings').onclick=()=>dialog('profile')
-$('sheet').onclick=()=>$('bag').classList.add('active')
-$('close').onclick=()=>$('bag').classList.remove('active')
+$('sheet').onclick=()=>{$('bag').classList.add('active');$('close').focus()}
+$('close').onclick=()=>{$('bag').classList.remove('active');$('sheet').focus()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')&&$('bag').classList.contains('active'))$('close').click()})
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>dialog(b.dataset.mode))
 document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>send(b.dataset.prompt))
 form.onsubmit=async e=>{
@@ -76,6 +77,7 @@ function row(parent,left,right,cls=''){
 async function refresh(){
  const x=await request('tools/view_cart')
  profile=x.profile
+ $('location').textContent=profile.city+' / '+({veg:'Vegetarian',jain:'Jain',eggetarian:'Eggetarian',nonveg:'Non-veg'}[profile.diet])+' / INR '+profile.budget
  if(!orderId&&x.last_order_id){orderId=x.last_order_id;track()}
  $('city').textContent='⌖ '+profile.city
  const count=x.items.reduce((n,i)=>n+i.quantity,0)
@@ -85,9 +87,9 @@ async function refresh(){
  cart.replaceChildren()
  if(!count){
   const empty=node(cart,'div',undefined,'empty')
-  empty.innerHTML='<svg viewBox="0 0 160 130" aria-hidden="true"><circle cx="80" cy="65" r="62" fill="#edf7d9"/><g fill="none" stroke="#173b30" stroke-width="4" stroke-linecap="round"><path d="M34 63h92q-3 40-46 40T34 63Z" fill="#c8f55a"/><path d="M61 105h38M65 50q-10-8 0-18M85 48q-10-8 0-18M104 60l23-37M113 60l23-28"/></g></svg>'
-  node(empty,'h3','Ready when you are')
-  node(empty,'p','Your picks and delivery estimate will appear here.')
+  empty.innerHTML='<svg viewBox="0 0 200 156" aria-hidden="true"><ellipse cx="100" cy="134" rx="52" ry="6" fill="#081327"/><circle cx="100" cy="76" r="68" fill="#1a3356"/><g stroke-linecap="round" fill="none" stroke-width="5"><path d="M74 53q-11-10 1-22M95 50q-12-11 0-24" stroke="#91b4ea"/><path d="m114 72 45-55m-34 57 46-44" stroke="#ff756d"/><path d="M43 69h114q-5 53-57 53T43 69Z" fill="#a1fa58" stroke="#caff9d"/><path d="M81 86v4m38-4v4m-26 6q7 8 14 0" stroke="#102137"/><path d="M28 49h13m-6-7v14m128 42h10m-5-5v10" stroke="#b0d4ff" stroke-width="3"/></g><circle cx="65" cy="93" r="4" fill="#ff756d"/><circle cx="135" cy="93" r="4" fill="#ff756d"/></svg>'
+  node(empty,'h3','Your cart is empty')
+  node(empty,'p','Pick a meal to see the price and delivery time here.')
  }else{
   node(cart,'h3',x.restaurant.name)
   node(cart,'p',x.restaurant.is_open?x.eta+' min · '+profile.address:'Closed · remove items to start over')
@@ -155,7 +157,7 @@ function display(event){
   button(card,'Confirm',()=>send('yes'),'primary')
   button(card,'Edit',()=>send('edit'))
  }else{
-  bubble(result.message)
+  bubble(result.message,result.kind==='blocked'?'alert':'')
   if(result.data?.order_id){orderId=result.data.order_id;track()}
  }
  messages.scrollTop=messages.scrollHeight
@@ -189,7 +191,7 @@ function renderStatus(x){
   const panel=$('order')
   panel.replaceChildren()
   node(panel,'h3',x.status.replaceAll('_',' ')+' · ₹'+x.total)
-  if(['PLACED','ACCEPTED'].includes(x.status))button(panel,'Cancel order',()=>send('cancel order'))
+  if(['PLACED','ACCEPTED'].includes(x.status))button(panel,'Cancel order',()=>send('cancel order'),'danger')
 
 }
 async function send(text){
@@ -199,6 +201,7 @@ async function send(text){
  messages.querySelectorAll('.preview button').forEach(b=>b.disabled=true)
  $('send').disabled=true
  $('prompt').value=''
+ document.querySelector('.intro').hidden=true
  bubble(text,'mine')
  const loading=bubble('Checking your cart…')
  messages.scrollTop=messages.scrollHeight

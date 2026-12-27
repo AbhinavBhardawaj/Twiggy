@@ -3,3 +3,107 @@
 @media(max-width:790px){header{height:66px}.brand{font-size:19px;gap:5px}#city{display:none}main{display:flex;flex-direction:column;height:calc(100dvh - 66px);padding:12px 4vw;gap:10px}.chat{flex:1}#bag{position:fixed;bottom:0;left:0;right:0;max-height:85dvh;display:none;box-shadow:0 -40vh 0 40vh #1235;border-radius:24px 24px 0 0}#bag.active{display:block}#sheet,#close{display:block}#sheet{background:var(--accent)}.intro{padding:22px 0}.ideas button{font-size:12px}small{font-size:11px}.empty{padding:10px}}
 a{color:inherit;font-weight:650;text-underline-offset:4px}.lab{overflow:auto;padding:12px}.lab details{font-size:16px;background:white;border-radius:16px;padding:12px}.lab summary{font-weight:600}main:has(.lab) aside{display:block;position:static;box-shadow:none}
 @media(max-width:790px){main:has(.lab){height:auto}main:has(.lab) .chat{flex:none}nav{gap:9px;font-size:12px}nav button{padding:8px;font-size:12px}.brand{font-size:16px}.mark{width:32px;height:32px;font-size:24px}}
+
+/* Midnight kitchen */
+:root{
+ color-scheme:dark;
+ --space:#080f21;--surface:#101e36;--raised:#192c49;--light:#f4f7ff;
+ --green:#a1fa58;--red:#ff8079;--muted:#b1c2da;--edge:#2d4261
+}
+body{
+ --line:var(--edge);--ink:var(--light);--accent:var(--green);
+ background:radial-gradient(ellipse at 17% 30%,#102648,transparent 59%),var(--space);
+ color:var(--light);font-family:"Segoe UI",system-ui,sans-serif
+}
+header{background:#091327ed;border-color:#223452}
+.brand{gap:6px;letter-spacing:-.8px}
+.brand em{color:var(--green);font:600 1em "Segoe UI",system-ui}
+.mark{background:var(--green);color:var(--space);margin-right:5px;box-shadow:0 0 28px #a1fa5819}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--green);text-decoration:underline}
+#city{display:none}
+button{background:var(--raised);color:var(--light);border-color:#3a516f;min-height:40px;transition:background .16s,border-color .16s}
+button:hover{background:#243e60;border-color:#7495bc}
+button:disabled{cursor:default;opacity:.58}
+:focus-visible{outline:3px solid #9fcaff;outline-offset:3px}
+.primary,#send,#sheet{background:var(--green);color:#0b2518;border:1px solid transparent;font-weight:750}
+.primary:hover,#send:hover,#sheet:hover{background:#c2ff93}
+#warning,#group-error,.danger,.alert{color:var(--red)}
+.danger,.alert{background:#381f30;border-color:#884653}
+p,small,details,summary{color:var(--muted)}
+aside,dialog,#composer,.bubble,.lab details{background:var(--surface);border-color:var(--edge);color:var(--light)}
+aside,dialog{box-shadow:0 15px 60px #02061238}
+dialog::backdrop{background:#030919bd;backdrop-filter:blur(8px)}
+.welcome,.eyebrow{font-weight:700;letter-spacing:1.4px;color:var(--green);font-size:11px;text-transform:uppercase}
+.welcome{margin:0 0 12px}
+label input,select,textarea,#composer input{color:var(--light);background:#0a162b;border-color:#3b5270}
+input::placeholder,textarea::placeholder{color:#99adc8;opacity:1}
+#composer{background:#12233e;box-shadow:0 8px 26px #02091533;padding:9px 10px;border-radius:23px}
+#composer:focus-within{border-color:var(--green);box-shadow:0 0 0 3px #a1fa5819}
+#composer input{background:transparent;outline:none}
+#send{width:46px;height:46px;padding:0;font-size:27px;flex-shrink:0}
+#voice{background:transparent;color:#ccdcf4}
+.chatbar{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:0 0 12px;border-bottom:1px solid #263957}
+#location{font-size:14px;color:#c2d4ee;font-weight:500}
+#open-group{flex-shrink:0;background:transparent;color:var(--green);border-color:#4b7354}
+#open-group:hover{background:#1c3b38}
+.intro{padding:clamp(16px,6vh,76px) 0 14px}
+.eyebrow i{background:var(--green);box-shadow:0 0 12px #a1fa58a0}
+h1{font-size:clamp(44px,4.65vw,74px);font-weight:720;letter-spacing:-.055em;margin:20px 0}
+h1 em{color:var(--green);background:none;font:italic 1.05em Georgia,serif}
+.intro p{font-size:17px;max-width:475px;line-height:1.6;margin-bottom:24px}
+.ideas button{border-radius:15px;display:flex;align-items:center;gap:9px;padding:10px 14px;min-height:49px;background:#142743}
+.ideas button:hover{border-color:var(--green);background:#203954}
+.ideas span{font-size:20px;line-height:1}
+#count,.tag{background:#233b45;color:#bcff91}
+#group-cart,.preview{background:#122f32;color:#edfff3;border-color:#416d56}
+.preview strong,.total,#order h3{color:var(--green)}
+.preview p{color:#c6dfd6}
+.preview .row{margin-top:8px;gap:14px}
+.mine{background:#214879;color:#fff;border:1px solid #39669b}
+.bubble.alert{background:#391f30;color:#ffb6b0;border-color:#8f4a57}
+details{margin:11px 0}
+pre{background:#071226;padding:15px;border-radius:14px;color:#cfdef2}
+#cart{display:flex;flex-direction:column;flex:1 0 auto}
+.empty{margin:auto;padding:18px 0}
+.empty svg{width:clamp(120px,12vw,175px)}
+.empty p{max-width:240px;margin:8px auto}
+.line button{min-width:43px}
+#rules{padding-bottom:0}
+#rules p{line-height:1.65}
+#order h3{font-size:15px;letter-spacing:.02em}
+#order button{margin-top:8px}
+#group .line p{margin-bottom:10px}
+#warning:empty,#group-error:empty{display:none}
+#profile #modes{justify-content:center}
+#profile label{color:#d6e5fb}
+#profile #hint{font-size:14px}
+@media(max-width:790px){
+ #bag.active{background:#101e36;box-shadow:0 -40vh 0 40vh #03091dc9;z-index:3;padding:19px}
+ #bag.active #close{order:3}
+ #bag.active #count{margin-right:auto}
+ .intro{padding:20px 0}
+ .intro p{font-size:15px;margin-bottom:15px}
+ h1{font-size:clamp(36px,9vw,50px);margin:12px 0}
+ .ideas{gap:8px}
+ .ideas button{padding:8px 11px;min-height:42px;font-size:13px;gap:6px}
+ #location{font-size:12px}
+ #open-group{min-height:36px;font-size:12px;padding:7px 12px}
+ .chatbar{padding-bottom:9px}
+ #composer{padding:6px;gap:5px}
+ #composer input{padding:10px 6px}
+ #send{width:41px;height:41px}
+ #voice{padding:6px 10px}
+ header{padding:0 4vw}
+ dialog{padding:20px}
+ #sheet{min-height:44px}
+}
+@media(max-width:385px){
+ .brand{font-size:15px;gap:3px}
+ .mark{width:26px;height:28px;margin-right:1px;font-size:20px}
+ nav{gap:7px}
+ nav button,nav a{font-size:11px}
+ #location{max-width:53%}
+ .grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}

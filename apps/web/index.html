@@ -3,23 +3,29 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Twiggy Genie · Your food assistant</title>
 <link rel="stylesheet" href="/style.css">
-<header><div class="brand"><span class="mark">✳</span>Twiggy <em>Genie</em></div><nav><a href="/lab">MCP Lab</a><span id="city"></span><button id="settings">Profile &amp; MCP</button></nav></header>
+<header><div class="brand"><span class="mark">✳</span>Twiggy <em>Genie</em></div><nav><a href="/lab">MCP Lab</a><span id="city"></span><button id="settings">Preferences</button></nav></header>
 <main>
 <section class="chat">
-<div id="messages" aria-live="polite">
-<div class="intro"><div class="eyebrow"><i></i> FOOD ASSISTANT &nbsp; / &nbsp; SANDBOX</div>
-<h1>What are you<br>in the <em>mood</em> for?</h1>
-<p>Tell me a craving, a budget or a delivery time.<br>I'll check your saved preferences before adding anything.</p>
-<div class="ideas"><button id="open-group">Group order</button><button data-prompt="Something spicy under 300 in 30 minutes, no peanuts">Spicy under ₹300 ↗</button><button data-prompt="A light Jain lunch">Light Jain lunch ↗</button><button data-prompt="A dessert under 150">Dessert under ₹150 ↗</button></div></div>
+<div class="chatbar"><span id="location">Your food assistant</span><button id="open-group">Group order</button></div>
+<div id="messages"  aria-live="polite">
+<div class="intro">
+<div class="eyebrow"><i></i> Genie is ready</div>
+<h1>What sounds <em>good</em><br>right now?</h1>
+<p>Tell me what you're craving. I'll check your preferences and show you the total before you confirm.</p>
+<div class="ideas">
+<button data-prompt="Something spicy under 300 in 30 minutes, no peanuts"><span aria-hidden="true">&#127798;&#65039;</span>Spicy under &#8377;300</button>
+<button data-prompt="A light Jain lunch"><span aria-hidden="true">&#129367;</span>Light Jain lunch</button>
+<button data-prompt="A dessert under 150"><span aria-hidden="true">&#127856;</span>Dessert under &#8377;150</button>
+</div></div>
 </div>
 <form id="composer"><input id="prompt" aria-label="Message Genie" required maxlength="800" placeholder="Try “masala dosa under 400”" autocomplete="off"><button type="button" id="voice" hidden aria-label="Dictate order">Mic</button><button class="primary" aria-label="Send" id="send">↑</button></form>
-<small>Simulated orders only · Kitchen cross-contact cannot be verified.</small>
+<small>Demo orders only · Kitchen cross-contact cannot be verified.</small>
 </section>
 <button id="sheet">View cart</button>
 <aside id="bag"><div class="row"><h2>Your cart</h2><button id="close">Close</button><span id="count"></span></div>
 <div id="cart"></div><div id="order"></div><div id="rules"></div>
 </aside></main>
-<dialog id="account"><form id="profile">
+<dialog id="account"><form id="profile"><div class="welcome">TWIGGY GENIE &nbsp; / &nbsp; DEMO KITCHEN</div>
 <div class="row"><h2 id="title">Welcome to Twiggy</h2><button type="button" id="dismiss">Close</button></div>
 <p id="hint">Choose your preferences for a sandbox session.</p>
 <div id="credentials"><label>Email<input type="email" name="email" autocomplete="email"></label><label>Password<input type="password" name="password" minlength="8" autocomplete="current-password"></label></div>
