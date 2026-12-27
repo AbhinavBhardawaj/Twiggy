@@ -1,3 +1,4 @@
+import {setupGroup} from './group.js'
 const $=id=>document.getElementById(id)
 function node(parent,tag,text,cls){
  const el=document.createElement(tag)
@@ -12,12 +13,12 @@ function button(parent,label,action,cls){
  return b
 }
 const messages=$('messages'),account=$('account'),form=$('profile')
-let mode,profile,busy=false,orderId,timer
+let mode,profile,busy=false,orderId,timer,stream,lastStatus
 const bubble=(text,cls='')=>node(messages,'div',text,'bubble '+cls)
 async function request(path,data={}){
  const r=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
  const x=await r.json()
- if(!r.ok||x.code)throw Error(x.message||x.error||'Check the form and retry.')
+ if(!r.ok||x.code&&x.code!=='RECONFIRMATION_REQUIRED')throw Error(x.message||x.error||'Check the form and retry.')
  return x
 }
 function dialog(m){
@@ -55,6 +56,7 @@ form.onsubmit=async e=>{
   form.elements.password.value=''
   await refresh()
   account.close()
+  initGroup()
  }catch(err){$('warning').textContent=err.message}
  finally{$('save').disabled=false}
 }
@@ -74,6 +76,7 @@ function row(parent,left,right,cls=''){
 async function refresh(){
  const x=await request('tools/view_cart')
  profile=x.profile
+ if(!orderId&&x.last_order_id){orderId=x.last_order_id;track()}
  $('city').textContent='⌖ '+profile.city
  const count=x.items.reduce((n,i)=>n+i.quantity,0)
  $('count').textContent=count+(count===1?' item':' items')
@@ -139,16 +142,37 @@ function display(event){
  }
  messages.scrollTop=messages.scrollHeight
 }
-async function track(){
+function track(){
+ stream?.close()
+ clearTimeout(timer)
+ if(!window.EventSource)return poll()
+ stream=new EventSource('/api/orders/'+orderId+'/events')
+ stream.onmessage=e=>{
+  const x=JSON.parse(e.data)
+  if(!x.status){stream.close();return}
+  renderStatus(x)
+  if(['DELIVERED','CANCELLED'].includes(x.status))stream.close()
+ }
+ stream.onerror=()=>{stream.close();poll()}
+}
+async function poll(){
  clearTimeout(timer)
  try{
   const x=await request('tools/track_order',{order_id:orderId})
+  renderStatus(x)
+  if(!['CANCELLED','DELIVERED'].includes(x.status))timer=setTimeout(poll,5000)
+ }catch(e){bubble(e.message)}
+}
+function renderStatus(x){
+  if(lastStatus!==x.status){
+   if(lastStatus&&x.status!=='PLACED')bubble('Order update ? '+x.status.replaceAll('_',' '))
+   lastStatus=x.status
+  }
   const panel=$('order')
   panel.replaceChildren()
   node(panel,'h3',x.status.replaceAll('_',' ')+' · ₹'+x.total)
   if(['PLACED','ACCEPTED'].includes(x.status))button(panel,'Cancel order',()=>send('cancel order'))
-  if(!['CANCELLED','DELIVERED'].includes(x.status))timer=setTimeout(track,4000)
- }catch(e){bubble(e.message)}
+
 }
 async function send(text){
  if(!text.trim()||busy)return
@@ -175,4 +199,8 @@ async function send(text){
  finally{loading.remove();busy=false;$('send').disabled=false;$('prompt').focus();messages.scrollTop=messages.scrollHeight}
 }
 $('composer').onsubmit=e=>{e.preventDefault();send($('prompt').value)}
-refresh().catch(()=>dialog('demo'))
+let groupStarted=false
+function initGroup(){
+ if(!groupStarted){groupStarted=true;setupGroup({$,node,button,request})}
+}
+refresh().then(initGroup).catch(()=>dialog('demo'))

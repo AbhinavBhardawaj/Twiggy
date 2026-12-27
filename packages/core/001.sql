@@ -11,3 +11,5 @@ CREATE TABLE IF NOT EXISTS order_items(order_id TEXT, dish TEXT, price BIGINT, q
 CREATE TABLE IF NOT EXISTS order_events(order_id TEXT, state TEXT, at BIGINT, PRIMARY KEY(order_id,state));
 CREATE TABLE IF NOT EXISTS policy_events(uid TEXT, code TEXT, details TEXT, at BIGINT);
 CREATE TABLE IF NOT EXISTS chats(uid TEXT PRIMARY KEY, state TEXT);
+CREATE TABLE IF NOT EXISTS parties(gid TEXT PRIMARY KEY, host TEXT, shared BIGINT, created BIGINT);
+CREATE TABLE IF NOT EXISTS guests(gid TEXT, uid TEXT, label TEXT, consent BIGINT, PRIMARY KEY(gid,uid), UNIQUE(gid,label));

@@ -21,10 +21,10 @@ export function start({storage,port=0,path=':memory:',clock=Date.now,speed=1,hos
    const origin=req.headers.origin
    if(origin&&origin!=='https://'+req.headers.host&&origin!=='http://'+req.headers.host&&origin!==process.env.PUBLIC_ORIGIN)return send(403,{error:'Origin denied'})
    if(url==='/health')return send(200,{restaurants:s.R.size,dishes:s.D.size})
-   if(['/', '/app.js','/style.css','/lab','/lab.js'].includes(url)){
+   if(['/', '/app.js','/style.css','/lab','/lab.js','/group.js'].includes(url)){
     const file=url==='/'?'/index.html':url==='/lab'?'/lab.html':url
     const bytes=readFileSync(new URL('../web'+file,import.meta.url))
-    res.setHeader('Content-Type',({'/':'text/html','/lab':'text/html','/lab.js':'text/javascript','/app.js':'text/javascript','/style.css':'text/css'})[url]+'; charset=utf-8')
+    res.setHeader('Content-Type',({'/':'text/html','/lab':'text/html','/lab.js':'text/javascript','/group.js':'text/javascript','/app.js':'text/javascript','/style.css':'text/css'})[url]+'; charset=utf-8')
     return res.end(bytes)
    }
    const bearer=req.headers.authorization?.match(/^Bearer (\S+)$/i)?.[1]
@@ -73,6 +73,7 @@ export function start({storage,port=0,path=':memory:',clock=Date.now,speed=1,hos
    }
    if(url.startsWith('/api/tools/'))return send(200,await invoke(c,uid,url.slice(11),a))
    if(!session||session!==uid)return send(403,{error:'Session required.'})
+   if(url==='/api/group')return send(200,await c.call(uid,'group',a))
    if(url==='/api/profile')return send(200,Object.keys(a).length?await c.update(uid,a):await c.get(uid))
    if(url==='/api/token')return send(200,{token:await c.issue(uid)})
    if(url==='/api/revoke'){await s.run("DELETE FROM api_tokens WHERE uid=? AND kind='mcp'",uid);return send(200,{ok:true})}

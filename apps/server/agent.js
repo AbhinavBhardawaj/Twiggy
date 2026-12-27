@@ -38,6 +38,7 @@ async function run(client,text,state,emit){
  const error=x=>say('blocked',x.message+' '+x.next_action,x)
  const cart=await call('view_cart')
  const previous=state.pending
+ if(!state.order_id&&cart.last_order_id)state.order_id=cart.last_order_id
  delete state.pending
  if(yes.test(t)){
   if(!previous)return say('ask','There is no active preview. What would you like to order?')
@@ -48,6 +49,8 @@ async function run(client,text,state,emit){
   }
   if(order.code)return error(order)
   state.order_id=order.order_id
+  delete state.avoid
+  delete state.offer
   return say('placed','Order placed. Estimated arrival in '+order.eta+' min.',order)
  }
  if(/^(no|edit|stop|never mind)$/.test(t))return say('edit','Checkout paused. Your cart is unchanged.')
@@ -63,7 +66,16 @@ async function run(client,text,state,emit){
   return say('preview','Please review your cart. Confirm ₹'+x.total+' to '+x.profile.address+'?',x)
  }
  if(/^(preview|checkout|review cart)$/.test(t))return preview()
+ if(/^(?:my usual|order my usual|repeat last order|same as last time)[.!]?$/.test(t)){
+  if(!cart.usual)return say('empty','No previous dish is currently available for your profile.')
+  state.offer={dish_id:cart.usual.id,quantity:1,exclude_allergens:state.avoid||[]}
+  return say('suggestion','Your last pick was '+cart.usual.name+'. One costs INR '+cart.usual.price+' today. Say add it to review.')
+ }
  let a=parse(t)
+ if(/(?:allergic to|allergy to|without|avoid|free of) /.test(t)&&!a.exclude_allergens.length)
+  return say('blocked','I cannot verify that exclusion. Check the ingredients with the restaurant before ordering.')
+ if(state.avoid)a.exclude_allergens=[...new Set([...state.avoid,...a.exclude_allergens])]
+ state.avoid=a.exclude_allergens
  if(state.offer&&/^(add (it|that|the alternative)|use alternative|try that|add alternative)$/.test(t)){
   const choice=state.offer
   delete state.offer

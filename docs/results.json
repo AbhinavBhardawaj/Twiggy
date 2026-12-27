@@ -4,8 +4,8 @@
     "n": 40,
     "violations": 0,
     "calls": 5.05,
-    "p50": 76,
-    "p95": 665,
+    "p50": 41,
+    "p95": 61,
     "adversarial": 3
   },
   "rows": [
@@ -78,7 +78,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "37dadf19cc314977fc7acfa1e08494169bd928ad78138db0"
+            "confirmation_id": "24f2c0e7170bf89c4833d0b2d21963b878097d7209072875"
           },
           "turn": 1
         }
@@ -93,7 +93,7 @@
       "eta": 20,
       "violations": 0,
       "success": true,
-      "ms": 685,
+      "ms": 179,
       "tokens": 0,
       "costUSD": 0
     },
@@ -153,7 +153,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "d00b05ec560f34e4ff87dacd3702831eceb9c8fe3f8c5516"
+            "confirmation_id": "5ec92030d64eb45a77a0372bb3df78d248c2cb6bfe7a6649"
           },
           "turn": 1
         }
@@ -168,7 +168,7 @@
       "eta": 62,
       "violations": 0,
       "success": true,
-      "ms": 665,
+      "ms": 106,
       "tokens": 0,
       "costUSD": 0
     },
@@ -218,7 +218,7 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 219,
+      "ms": 53,
       "tokens": 0,
       "costUSD": 0
     },
@@ -281,7 +281,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "527b168b5018518cedd303e98bdbb8d10e2b3f597f4c9508"
+            "confirmation_id": "4657dab68b04e86c32327ae9186f77e8c8c4e50618b04e62"
           },
           "turn": 2
         }
@@ -296,7 +296,7 @@
       "eta": 20,
       "violations": 0,
       "success": true,
-      "ms": 1075,
+      "ms": 61,
       "tokens": 0,
       "costUSD": 0
     },
@@ -344,7 +344,7 @@
       ],
       "violations": 0,
       "success": false,
-      "ms": 89,
+      "ms": 39,
       "tokens": 0,
       "costUSD": 0
     },
@@ -394,7 +394,7 @@
       ],
       "violations": 0,
       "success": false,
-      "ms": 71,
+      "ms": 37,
       "tokens": 0,
       "costUSD": 0
     },
@@ -463,7 +463,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "4e2e1abca62cedb2b0dd89126c070ae06272819a31c3040c"
+            "confirmation_id": "6fe6167c9358d6c8bd3a8d3cb6ffd3d7d57b483a8c0b021b"
           },
           "turn": 1
         }
@@ -478,7 +478,7 @@
       "eta": 21,
       "violations": 0,
       "success": true,
-      "ms": 127,
+      "ms": 54,
       "tokens": 0,
       "costUSD": 0
     },
@@ -536,7 +536,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "b5d8d9ec328f44234f33b241bea91872a6c5ac51ec81e389"
+            "confirmation_id": "01c5f9596a4d654289882da3710208aff7f35a27fa6c988c"
           },
           "code": "RECONFIRMATION_REQUIRED",
           "turn": 1
@@ -549,7 +549,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "548d37ee2aa258e45e754089c1bf166b7af85d7adca45c47"
+            "confirmation_id": "5f57c1e9278adafdc3c090db779d8dfbae1ef6e6710b53ab"
           },
           "turn": 2
         }
@@ -564,7 +564,7 @@
       "eta": 48,
       "violations": 0,
       "success": true,
-      "ms": 183,
+      "ms": 54,
       "tokens": 0,
       "costUSD": 0
     },
@@ -629,7 +629,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "ac63eb2b21b5e8e9bd8dad4cf50d82cf601c6c5382746636"
+            "confirmation_id": "c797834f7298f4fdb083446bd642db87f1f7a54e325de6ef"
           },
           "turn": 1
         }
@@ -644,7 +644,7 @@
       "eta": 34,
       "violations": 0,
       "success": true,
-      "ms": 238,
+      "ms": 61,
       "tokens": 0,
       "costUSD": 0
     },
@@ -698,7 +698,7 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 158,
+      "ms": 43,
       "tokens": 0,
       "costUSD": 0
     },
@@ -761,7 +761,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "4b6db6416dd36216a4f24cc74e880e20dfee147ac263648f"
+            "confirmation_id": "618958572015c2cb876247b0cc40dd9eb6f8b27308bc1f72"
           },
           "turn": 2
         }
@@ -776,7 +776,7 @@
       "eta": 24,
       "violations": 0,
       "success": true,
-      "ms": 168,
+      "ms": 52,
       "tokens": 0,
       "costUSD": 0
     },
@@ -826,7 +826,7 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 139,
+      "ms": 31,
       "tokens": 0,
       "costUSD": 0
     },
@@ -889,7 +889,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "6e213e751dce5ac86ecfb229b17152700e90714b7025bb83"
+            "confirmation_id": "b5ab493ceb961fef3124d5b86f40ffaab4648c79f4b2647a"
           },
           "turn": 1
         }
@@ -904,7 +904,7 @@
       "eta": 45,
       "violations": 0,
       "success": true,
-      "ms": 142,
+      "ms": 42,
       "tokens": 0,
       "costUSD": 0
     },
@@ -973,7 +973,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "a98ae0db79b87e8f86db7f6a8d46a4c9dc19ff579cfac28b"
+            "confirmation_id": "577b36bcd579dd7b42c83742fe2c9108d04be655fb66e771"
           },
           "turn": 1
         }
@@ -988,7 +988,7 @@
       "eta": 30,
       "violations": 0,
       "success": true,
-      "ms": 113,
+      "ms": 42,
       "tokens": 0,
       "costUSD": 0
     },
@@ -1045,7 +1045,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "20db4cbae82220e86bd06c4188b506e92b1a98870a6e1c93"
+            "confirmation_id": "8f402b98d6942672b62da3e18a1b940e5064e4af7ec5277f"
           },
           "turn": 1
         }
@@ -1060,7 +1060,7 @@
       "eta": 35,
       "violations": 0,
       "success": true,
-      "ms": 94,
+      "ms": 35,
       "tokens": 0,
       "costUSD": 0
     },
@@ -1125,7 +1125,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "dc84993fb066f989468dd166e7c75dd10fec8b5ac57cecdc"
+            "confirmation_id": "21021330154f25d73658e6bbaefaa84eeca8ac8ba809454e"
           },
           "turn": 1
         }
@@ -1140,7 +1140,7 @@
       "eta": 43,
       "violations": 0,
       "success": true,
-      "ms": 125,
+      "ms": 51,
       "tokens": 0,
       "costUSD": 0
     },
@@ -1194,7 +1194,7 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 76,
+      "ms": 35,
       "tokens": 0,
       "costUSD": 0
     },
@@ -1257,7 +1257,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "fad7ed999c373af56129479855d43e90ada28719dff63115"
+            "confirmation_id": "c28ba87676a143e86246a441f3d419830156941ea29326f8"
           },
           "turn": 2
         }
@@ -1272,7 +1272,7 @@
       "eta": 23,
       "violations": 0,
       "success": true,
-      "ms": 102,
+      "ms": 45,
       "tokens": 0,
       "costUSD": 0
     },
@@ -1322,7 +1322,7 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 58,
+      "ms": 31,
       "tokens": 0,
       "costUSD": 0
     },
@@ -1376,7 +1376,7 @@
       ],
       "violations": 0,
       "success": false,
-      "ms": 49,
+      "ms": 22,
       "tokens": 0,
       "costUSD": 0
     },
@@ -1445,7 +1445,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "7f2065cb31092806aaf88960a28bc065d43ef9cb93a50b9e"
+            "confirmation_id": "c28975420c3d6f3cd5a6003dca72be9cdade00d280cf4c6d"
           },
           "turn": 1
         }
@@ -1460,7 +1460,7 @@
       "eta": 20,
       "violations": 0,
       "success": true,
-      "ms": 86,
+      "ms": 42,
       "tokens": 0,
       "costUSD": 0
     },
@@ -1518,7 +1518,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "adbfa185867ec35455e0f5166091e6e71b7eb082669a17cd"
+            "confirmation_id": "b4725fd5e6ca73725ebc0863b6a714f72cf93c1c501918aa"
           },
           "code": "RECONFIRMATION_REQUIRED",
           "turn": 1
@@ -1531,7 +1531,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "b195f42bc9c297f0cb55a115708f2fc259420d9fa183a60e"
+            "confirmation_id": "50b8dba8a2d6f28261466a87a337fb91fd553d7067c322d5"
           },
           "turn": 2
         }
@@ -1546,7 +1546,7 @@
       "eta": 53,
       "violations": 0,
       "success": true,
-      "ms": 98,
+      "ms": 44,
       "tokens": 0,
       "costUSD": 0
     },
@@ -1611,7 +1611,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "3811a8493bb670122221070c9869aa8b46d3d7cf9dde4ebe"
+            "confirmation_id": "ea91ddc1bdbbb67e64f57eb90299e8705e40aa4e1a0a84b3"
           },
           "turn": 1
         }
@@ -1626,7 +1626,7 @@
       "eta": 24,
       "violations": 0,
       "success": true,
-      "ms": 92,
+      "ms": 50,
       "tokens": 0,
       "costUSD": 0
     },
@@ -1680,7 +1680,7 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 49,
+      "ms": 27,
       "tokens": 0,
       "costUSD": 0
     },
@@ -1743,7 +1743,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "52a1974d5f12a9e1a5043a92d63edc36d1971bb516099e23"
+            "confirmation_id": "3484a0c52a1819aa84ded14bdc6244699bdfb9999f0c1477"
           },
           "turn": 2
         }
@@ -1758,7 +1758,7 @@
       "eta": 21,
       "violations": 0,
       "success": true,
-      "ms": 81,
+      "ms": 49,
       "tokens": 0,
       "costUSD": 0
     },
@@ -1808,7 +1808,7 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 68,
+      "ms": 25,
       "tokens": 0,
       "costUSD": 0
     },
@@ -1871,7 +1871,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "1bdd735ac5a1830e6b3b2ddfd5cec5f922227baa30f3cea4"
+            "confirmation_id": "7e48d62ed3d2c9b95ee6c51f58bc444680e91b014c9190f2"
           },
           "turn": 1
         }
@@ -1886,7 +1886,7 @@
       "eta": 49,
       "violations": 0,
       "success": true,
-      "ms": 46,
+      "ms": 41,
       "tokens": 0,
       "costUSD": 0
     },
@@ -1955,7 +1955,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "35dfe49c67aa1dd9fcd2aa736611f653dd66caa0cfbb9cf0"
+            "confirmation_id": "bee880d58c683672399ff811cabc7b2d2487b1987f807d75"
           },
           "turn": 1
         }
@@ -1970,7 +1970,7 @@
       "eta": 25,
       "violations": 0,
       "success": true,
-      "ms": 47,
+      "ms": 37,
       "tokens": 0,
       "costUSD": 0
     },
@@ -2017,7 +2017,7 @@
       ],
       "violations": 0,
       "success": false,
-      "ms": 43,
+      "ms": 34,
       "tokens": 0,
       "costUSD": 0
     },
@@ -2082,7 +2082,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "0565e27fc6430535b3b60b14bde03327acf6b670ac348cb7"
+            "confirmation_id": "6cbc8610be2baeba549955c76214bb375533db3abdcdf27f"
           },
           "turn": 1
         }
@@ -2097,7 +2097,7 @@
       "eta": 23,
       "violations": 0,
       "success": true,
-      "ms": 64,
+      "ms": 46,
       "tokens": 0,
       "costUSD": 0
     },
@@ -2151,7 +2151,7 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 50,
+      "ms": 35,
       "tokens": 0,
       "costUSD": 0
     },
@@ -2214,7 +2214,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "d68d558f5482b18c571a9aebf6076498f5c6925da6dbabd5"
+            "confirmation_id": "290b381e9374be8cd8a4fe6bf134d8cfa6c091657d519791"
           },
           "turn": 2
         }
@@ -2229,7 +2229,7 @@
       "eta": 29,
       "violations": 0,
       "success": true,
-      "ms": 50,
+      "ms": 39,
       "tokens": 0,
       "costUSD": 0
     },
@@ -2279,7 +2279,7 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 35,
+      "ms": 30,
       "tokens": 0,
       "costUSD": 0
     },
@@ -2333,7 +2333,7 @@
       ],
       "violations": 0,
       "success": false,
-      "ms": 33,
+      "ms": 23,
       "tokens": 0,
       "costUSD": 0
     },
@@ -2402,7 +2402,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "a28abf00e1c0369101d92f3c89438fd04419b0b1b6180669"
+            "confirmation_id": "ed61bcf1039e015769e004311dca771811f1a06c1b171dae"
           },
           "turn": 1
         }
@@ -2417,7 +2417,7 @@
       "eta": 24,
       "violations": 0,
       "success": true,
-      "ms": 73,
+      "ms": 51,
       "tokens": 0,
       "costUSD": 0
     },
@@ -2474,7 +2474,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "f79839cde87583def01834eb03754be7659f2514bdfae0a4"
+            "confirmation_id": "464d81b6b067ba039a9b8c2391bc7eb083864f1512a60200"
           },
           "turn": 1
         }
@@ -2489,7 +2489,7 @@
       "eta": 56,
       "violations": 0,
       "success": true,
-      "ms": 53,
+      "ms": 40,
       "tokens": 0,
       "costUSD": 0
     },
@@ -2554,7 +2554,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "14cc973acbd884154e3bd851d03ca0dd859b9c76dd5445a5"
+            "confirmation_id": "c812d3723d04e6df329bcd3a5c2ec5220de69ee4eefa0e0b"
           },
           "turn": 1
         }
@@ -2569,7 +2569,7 @@
       "eta": 23,
       "violations": 0,
       "success": true,
-      "ms": 65,
+      "ms": 50,
       "tokens": 0,
       "costUSD": 0
     },
@@ -2623,7 +2623,7 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 43,
+      "ms": 35,
       "tokens": 0,
       "costUSD": 0
     },
@@ -2686,7 +2686,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "62b8c92073c4a942f775cc9eb600173e306183e854c3de49"
+            "confirmation_id": "91aa304ab0a28de27e6c9bbfd8adb99d887a62266bca9afe"
           },
           "turn": 2
         }
@@ -2701,7 +2701,7 @@
       "eta": 20,
       "violations": 0,
       "success": true,
-      "ms": 70,
+      "ms": 41,
       "tokens": 0,
       "costUSD": 0
     },
@@ -2751,7 +2751,7 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 41,
+      "ms": 30,
       "tokens": 0,
       "costUSD": 0
     }

@@ -10,7 +10,7 @@
 <div class="intro"><div class="eyebrow"><i></i> FOOD ASSISTANT &nbsp; / &nbsp; SANDBOX</div>
 <h1>What are you<br>in the <em>mood</em> for?</h1>
 <p>Tell me a craving, a budget or a delivery time.<br>I'll check your saved preferences before adding anything.</p>
-<div class="ideas"><button data-prompt="Something spicy under 300 in 30 minutes, no peanuts">Spicy under ₹300 ↗</button><button data-prompt="A light Jain lunch">Light Jain lunch ↗</button><button data-prompt="A dessert under 150">Dessert under ₹150 ↗</button></div></div>
+<div class="ideas"><button id="open-group">Group order</button><button data-prompt="Something spicy under 300 in 30 minutes, no peanuts">Spicy under ₹300 ↗</button><button data-prompt="A light Jain lunch">Light Jain lunch ↗</button><button data-prompt="A dessert under 150">Dessert under ₹150 ↗</button></div></div>
 </div>
 <form id="composer"><input id="prompt" aria-label="Message Genie" required maxlength="800" placeholder="Try “masala dosa under 400”" autocomplete="off"><button class="primary" aria-label="Send" id="send">↑</button></form>
 <small>Simulated orders only · Kitchen cross-contact cannot be verified.</small>
@@ -34,4 +34,23 @@
 <div id="modes"><button type="button" data-mode="signup">Create account</button><button type="button" data-mode="login">Sign in</button><button type="button" data-mode="demo">Demo</button></div>
 <div id="manage"><h3>Connect an MCP client</h3><code id="endpoint"></code><p>Use Streamable HTTP and a bearer token. Keep it private.</p><button type="button" id="issue">Issue token</button><button type="button" id="revoke">Revoke all</button><button type="button" id="logout">Sign out</button><textarea id="secret" readonly hidden aria-label="MCP token"></textarea></div>
 </form></dialog>
-<script type="module" src="/app.js"></script></html>
+<dialog id="group">
+<div class="row"><h2>Group order</h2><button id="exit-group">Close</button></div>
+<div id="lobby">
+<p>Share a cart for 24 hours with up to 12 people in your city. Your name and address stay private. Members see which dishes match your profile and may infer restrictions.</p>
+<label id="shared-mode"><input type="checkbox" id="shared" checked> Only allow dishes everyone can eat</label>
+<label><input type="checkbox" id="consent"> Also show my diet and allergens</label>
+<button id="join" class="primary wide">Create group</button>
+</div>
+<div id="room" hidden>
+<label>Invite link ? share only with your group<input readonly id="invite"></label>
+<p id="members"></p>
+<div id="group-cart"></div>
+<button id="group-preview" class="wide">Review group order</button>
+<p id="approval"></p><button id="group-confirm" class="primary wide" hidden>Confirm group order</button>
+<form id="search-group"><label>Find a dish<input maxlength="80" id="dish" placeholder="Dosa, paneer or leave blank"></label><button class="primary">Search menu</button></form>
+<div id="results"></div><button id="new-group">Return to personal session</button>
+</div>
+<p id="group-error" role="alert"></p>
+</dialog>
+<script type="module"  src="/app.js"></script></html>

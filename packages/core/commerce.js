@@ -1,4 +1,5 @@
 import {evaluate,eta,open,cities,diets,status,suspect,allergens} from './policy.js'
+import {group} from './groups.js'
 import {id,hash} from './store.js'
 export function fail(code,message,details={},next_action='Check inputs and try again'){
  throw Object.assign(new Error(message),{problem:{code,message,details,next_action}})
@@ -39,17 +40,28 @@ export function commerce(s,clock=Date.now,speed=1){
   })
   return p
  }
- async function execute(uid,name,a={}){
+ async function execute(uid,name,a={},party=null){
   if(s.pg)await one('SELECT uid FROM profiles WHERE uid=? FOR UPDATE',uid)
-  const now=clock(),p=await get(uid),{version,constraints_json}=await one('SELECT * FROM carts WHERE uid=?',uid)
+  const now=clock(),p=party?.owner??await get(uid),{version,constraints_json}=await one('SELECT * FROM carts WHERE uid=?',uid)
   const c=JSON.parse(constraints_json)
   const items=(await all('SELECT * FROM cart_items WHERE uid=? ORDER BY dish',uid)).map(x=>({...D.get(x.dish),quantity:x.quantity}))
   const restaurant=r=>({id:r.id,name:suspect(r.name)?'[withheld]':r.name,cuisine:suspect(r.cuisine)?'[withheld]':r.cuisine,city:r.city,rating:r.rating,is_open:open(r,now),open_hours:r.open_hours})
   const findR=k=>R.get(k)??fail('NOT_FOUND','Unknown restaurant.')
+  function eligible(d,recipient){
+   const diners=party.shared?party.diners:party.diners.filter(m=>m.label===recipient)
+   return diners.length>0&&diners.every(m=>m.p.city===p.city&&evaluate(m.p,c,d).allowed)
+  }
   function snapshot(enforce=true){
    if(!items.length&&enforce)fail('EMPTY_CART','Add a dish first.')
    const r=items.length?findR(items[0].restaurant_id):null
-   const policy=evaluate(p,c,items)
+   const policy=evaluate(party?{...p,diet:'nonveg',allergens:[]}:p,c,items)
+   if(party){
+    policy.party_digest=hash(JSON.stringify(party.diners))
+    if(items.some(d=>!eligible(d,c.targets?.[d.id]))){
+     policy.allowed=false
+     policy.violations.push({code:'GROUP_RESTRICTION'})
+    }
+   }
    if(enforce&&!policy.allowed)fail(policy.violations[0].code,'This conflicts with your restrictions.',policy.violations,'Choose another dish.')
    if(enforce&&items.some(x=>x.restaurant_id!==r.id))fail('RESTAURANT_CONFLICT','Use one restaurant.',{},'Remove the existing items first.')
    if(enforce&&policy.total>c.max_total)fail('TOTAL_LIMIT','The edit exceeds your stated limit.',{max_total:c.max_total},'Reduce quantity or choose a cheaper dish.')
@@ -69,7 +81,13 @@ export function commerce(s,clock=Date.now,speed=1){
    c.exclude_allergens=allergens([...(c.exclude_allergens||[]),...(a.exclude_allergens||[])])
    if(a.diet&&(!c.diet||['jain','veg','eggetarian','nonveg'].indexOf(a.diet)<['jain','veg','eggetarian','nonveg'].indexOf(c.diet)))c.diet=a.diet
   }
-  if(name==='view_cart')return snapshot(false)
+  if(name==='view_cart'){
+   const last=await one('SELECT id,snapshot FROM orders WHERE uid=? AND cancelled=0 ORDER BY created DESC LIMIT 1',uid)
+   const usual=last?JSON.parse(last.snapshot).items[0]:null
+   const current=usual&&D.get(usual.id)
+   const safe=current&&evaluate(p,c,current).allowed&&findR(current.restaurant_id).city===p.city&&open(findR(current.restaurant_id),now)&&!(current.price>c.max_total)&&!(eta(p,findR(current.restaurant_id),[current])>c.max_eta)
+   return {...snapshot(false),last_order_id:last?.id,usual:safe?{id:current.id,name:current.name,price:current.price}:null}
+  }
   if(name==='search_restaurants'||name==='get_menu'){
    tighten()
    const menu=name==='get_menu'?findR(a.restaurant_id):null
@@ -82,7 +100,7 @@ export function commerce(s,clock=Date.now,speed=1){
     if(a.query&&!a.query.toLowerCase().split(/\s+/).every(w=>(r.name+' '+r.cuisine+' '+d.name).toLowerCase().includes(w)))continue
     const minutes=eta(p,r,[d])
     if(minutes>c.max_eta||d.price>c.max_total)continue
-    const ev=evaluate(p,c,d)
+    const ev=party?{allowed:eligible(d,party.actor),violations:[]}:evaluate(p,c,d)
     if(!ev.allowed){for(const v of ev.violations)hidden[v.code]=(hidden[v.code]||0)+1;continue}
     rows.push({...d,eta:minutes})
    }
@@ -103,6 +121,13 @@ export function commerce(s,clock=Date.now,speed=1){
     items.splice(i,1)
    }
    const i=items.findIndex(x=>x.id===d.id)
+   if(party){
+    c.targets??={}
+    const assigned=c.targets[d.id]
+    if(assigned&&assigned!==party.actor&&!(party.host&&!qty))fail('ITEM_OWNED','Another member added that dish. Choose another variant.')
+    if(qty)c.targets[d.id]=party.actor
+    else delete c.targets[d.id]
+   }
    if(!qty){check(i>=0);items.splice(i,1);if(!items.length)for(const key of Object.keys(c))delete c[key];return save()}
    tighten()
    const quantity=qty+(a.mode==='set'?0:items[i]?.quantity||0)
@@ -162,7 +187,7 @@ export function commerce(s,clock=Date.now,speed=1){
  }
  async function call(uid,name,a){
   try{
-   const result=await transaction(()=>execute(uid,name,a))
+   const result=await transaction(()=>name==='group'?group(s,uid,a,execute,clock()):execute(uid,name,a))
    if(result.code)await run('INSERT INTO policy_events VALUES(?,?,?,?)',uid,result.code,'{}',clock())
    return result
   }catch(e){
