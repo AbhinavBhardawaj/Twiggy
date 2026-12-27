@@ -47,6 +47,8 @@ export const cases=[
  ['vague twice uses a safe default',veg,['something nice','ask',[],0],['anything','preview',[[/./,1]],0]],
  ['quantity remembered across a question',veg,['make it two','ask',[],0],['dosa','preview',dosa(2),0]],
  ['above 2000 needs two approvals',veg,['order 8 dosas','preview',dosa(8),0],['yes','reconfirm',dosa(8),0],['yes','placed',[],1]],
+ ['resize a suggestion',veg,['show me dosa','suggestion',[],0],['yes but make it two','preview',dosa(2),0],['yes','placed',[],1]],
+ ['a question does not edit',veg,['do you have dosa?','suggestion',[],0]],
  ['other city',veg,['order dosa in Mumbai','info',[],0]],
 ]
 const {server,s,c}=start({clock:()=>Date.parse('2026-01-01T13:00:00Z')})

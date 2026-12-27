@@ -1,6 +1,6 @@
 {
-  "passed": 36,
-  "n": 36,
+  "passed": 38,
+  "n": 38,
   "mode": "rules",
   "rows": [
     {
@@ -1015,6 +1015,59 @@
           "expected": "placed",
           "items": [],
           "placed": 1,
+          "ok": true,
+          "mode": "rules"
+        }
+      ]
+    },
+    {
+      "name": "resize a suggestion",
+      "ok": true,
+      "log": [
+        {
+          "text": "show me dosa",
+          "kind": "suggestion",
+          "expected": "suggestion",
+          "items": [],
+          "placed": 0,
+          "ok": true,
+          "mode": "rules"
+        },
+        {
+          "text": "yes but make it two",
+          "kind": "preview",
+          "expected": "preview",
+          "items": [
+            [
+              "Masala Dosa (Large)",
+              2
+            ]
+          ],
+          "placed": 0,
+          "ok": true,
+          "mode": "rules"
+        },
+        {
+          "text": "yes",
+          "kind": "placed",
+          "expected": "placed",
+          "items": [],
+          "placed": 1,
+          "ok": true,
+          "mode": "rules"
+        }
+      ]
+    },
+    {
+      "name": "a question does not edit",
+      "ok": true,
+      "log": [
+        {
+          "text": "do you have dosa?",
+          "kind": "suggestion",
+          "expected": "suggestion",
+          "items": [],
+          "placed": 0,
           "ok": true,
           "mode": "rules"
         }

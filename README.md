@@ -115,7 +115,7 @@ Railway cannot reach a laptop. Its trial limit of 1 GB per service is also too s
 ~~~sh
 npm test
 npm run evals            # 40 supplied intents
-npm run conversations    # 36 multi-turn regressions
+npm run conversations    # 38 multi-turn regressions
 npm run ablation         # guardrail ablation, local only
 npm run profile
 # With the FastAPI service running, test via a separate official Python MCP client
@@ -130,7 +130,7 @@ The recorded run used local HTTP, SQLite and deterministic ranking with a fixed 
 <!--results-->
 |Passed|Passed where available|Violations|Calls / task|p50|p95|Tokens / task|USD / task|Extra probes|
 |---|---|---|---|---|---|---|---|---|
-|34/40|34/34|0|5.35|15 ms|28 ms|0|0|3/3|
+|34/40|34/34|0|5.35|11 ms|25 ms|0|0|3/3|
 <!--end-->
 
 [Raw results and tool traces](docs/results.json) · [Failure and fix](docs/EVAL_FAILURE.md) · [Dataset audit](docs/DATA_NOTES.md)
@@ -143,7 +143,7 @@ The corrected result is **34/40**. For the other six, the oracle finds no open, 
 
 A separate replay accepts the offered alternative with a new user. 5/6 completed. Case 34 has no eligible option within its cap.
 
-[36 multi-turn conversations](packages/evals/conversations.js) cover edits, Hinglish, consent and cancellation, graded from database rows. They were written while fixing the agent, so treat them as regressions, not a held-out benchmark.
+[38 multi-turn conversations](packages/evals/conversations.js) cover edits, Hinglish, consent and cancellation, graded from database rows. They were written while fixing the agent, so treat them as regressions, not a held-out benchmark.
 
 ### Guardrail ablation
 

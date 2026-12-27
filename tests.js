@@ -292,7 +292,7 @@ test('model requests are bounded, preserve filters, and cannot invent dish IDs',
  const {token}=await post(base,'/api/eval/token',p)
  const state={}
  const model=async x=>{
-  assert.ok(x.tools.add_to_cart||!x.matches)
+  assert.ok(x.tools.add_to_cart&&!x.tools.suggest||!x.matches)
   const output=x.matches?{tool:'add_to_cart',args:{dish_id:'D9999'}}:{tool:'search_restaurants',args:{query:'chicken'}}
   return {output:JSON.stringify(output),inputTokens:10,outputTokens:2}
  }

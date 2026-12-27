@@ -164,6 +164,8 @@ async function run(client,text,state,emit,model,usage){
 
  let old
  if(edit){
+  // "yes but make it two" right after a suggestion sizes that suggestion.
+  if(!count&&resize&&offer?.from==='suggestion')return take({...offer,quantity:a.relative==='double'?2*offer.quantity:a.relative?offer.quantity+a.relative:a.quantity})
   if(!count)return ask('Your cart is empty. Which dish would you like?')
   const [target,wanted='']=t.split(/ for | with | to (?=[a-z])/)
   const terms=target.split(/[^a-z]+/).map(singular).filter(isDishWord)
@@ -203,8 +205,7 @@ async function run(client,text,state,emit,model,usage){
   return suggest(next,found.restaurants,last.params,last.filter,last.quantity,last.shown)
  }
  const denied=/\b(?:never|not|don't|dont|no)\s+(?:add|order|bring|get|place)\b/.test(t)
- const browse=/\b(?:show|browse|recommend|suggest|options|available|menu|find|list|dikhao|which|what|any)\b/.test(t)&&(denied||!/\b(?:add|order|get me)\b/.test(t))
- const explicit=/\b(?:add|order|get me|bring|mangao|mangwao|khilao|bhej|bhejo)\b/.test(t)&&!denied
+ const browse=(/\?$/.test(t)||/\b(?:show|browse|recommend|suggest|options|available|menu|find|list|dikhao|which|what|any)\b/.test(t))&&(denied||!/\b(?:add|order|get me)\b/.test(t))
  if(denied&&!browse)return say('edit','No items added. Your cart is unchanged.')
  const vague=isVague(t)
  const useModel=model&&!edit&&(!vague||isMeal(t))
@@ -276,7 +277,7 @@ async function run(client,text,state,emit,model,usage){
   return preview()
  }
 
- const proposal=useModel?await plan({model,usage,state,cart,text,params:{...params,limit:undefined},call,canAdd:explicit&&!browse,reject}):null
+ const proposal=useModel?await plan({model,usage,state,cart,text,params:{...params,limit:undefined},call,canAdd:!browse,reject}):null
  if(proposal?.tool==='clarify'&&!asked&&!signal(a))return ask('What dish, cuisine or budget should I use?')
  if(!proposal?.dish&&!edit&&!signal(a)&&!(asked&&vague))return ask('Which dish or cuisine would you like?')
  let found=proposal?.dishes||[],restaurants=proposal?.restaurants||[],later
@@ -289,7 +290,7 @@ async function run(client,text,state,emit,model,usage){
   later=results.closed_now
  }
  const dish=found[0]
- if(dish&&(browse||proposal?.tool==='suggest'||useModel&&!explicit&&!edit))return suggest(found,restaurants,params,filter,a.quantity)
+ if(dish&&(browse||proposal?.tool==='suggest'))return suggest(found,restaurants,params,filter,a.quantity)
  if(!dish){
   const parts=(a.query||'').split(' ').filter(isDishWord)
   const fallback={...params,query:undefined,cuisine:undefined,sort:'price',limit:20}
