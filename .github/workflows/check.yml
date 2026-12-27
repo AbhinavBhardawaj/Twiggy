@@ -1,0 +1,36 @@
+name: Twiggy checks
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: twiggy
+          POSTGRES_PASSWORD: localtest
+          POSTGRES_DB: twiggy
+        ports: ['5432:5432']
+        options: --health-cmd="pg_isready -U twiggy" --health-interval=5s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --ignore-scripts
+      - run: pip install -r requirements.txt 'mcp>=1.12,<2' ruff mypy
+      - run: ruff check apps/api.py tests_live.py && mypy --ignore-missing-imports apps/api.py
+      - run: git ls-files '*.js' | xargs -n1 node --check
+      - run: npm test && npm run evals
+      - name: FastAPI and PostgreSQL via official MCP client
+        env:
+          DATABASE_URL: postgresql://twiggy:localtest@127.0.0.1:5432/twiggy
+        run: |
+          # Freeze only this ephemeral CI checkout during service hours.
+          sed -i 's/const {server}=start({storage,port:/const {server}=start({clock:()=>Date.parse("2026-01-01T13:00Z"),storage,port:/' apps/server/index.js
+          python -m uvicorn apps.api:app --port 8000 &
+          curl --retry 15 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:8000/health
+          python tests_live.py
