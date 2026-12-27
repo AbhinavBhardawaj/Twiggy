@@ -123,6 +123,12 @@ async function change(d,delta){
 function display(event){
  if(event.error)return bubble(event.error)
  const {name,result}=event
+ if(!name&&spoken&&result.message&&window.speechSynthesis){
+  spoken=false
+  const utterance=new SpeechSynthesisUtterance(result.message)
+  utterance.lang='en-IN'
+  window.speechSynthesis.speak(utterance)
+ }
  if(name){
   const detail=node(messages,'details')
   const summary=name==='search_restaurants'?result.count+' matches · '+Object.values(result.hidden||{}).reduce((a,b)=>a+b,0)+' filtered':name.replaceAll('_',' ')
@@ -133,6 +139,12 @@ function display(event){
   node(card,'strong',result.kind==='preview'?'Review your order':'Extra approval required')
   for(const d of result.data.items||[])row(card,d.quantity+' × '+d.name,'₹'+d.price*d.quantity)
   if(result.data.eta)node(card,'p',result.data.eta+' min · '+result.data.restaurant.name)
+  if(result.data.profile){
+   const {profile,constraints,total}=result.data
+   const labels=[profile.diet,constraints.diet,...new Set([...profile.allergens,...(constraints.exclude_allergens||[])].map(v=>'No listed '+v))].filter(Boolean)
+   labels.push('INR '+total+' of '+profile.budget)
+   node(card,'p',labels.join(' / '))
+  }
   node(card,'div',result.message)
   button(card,'Confirm',()=>send('yes'),'primary')
   button(card,'Edit',()=>send('edit'))
@@ -165,7 +177,7 @@ async function poll(){
 }
 function renderStatus(x){
   if(lastStatus!==x.status){
-   if(lastStatus&&x.status!=='PLACED')bubble('Order update ? '+x.status.replaceAll('_',' '))
+   if(lastStatus&&x.status!=='PLACED')bubble('Order update - '+x.status.replaceAll('_',' '))
    lastStatus=x.status
   }
   const panel=$('order')
@@ -204,3 +216,25 @@ function initGroup(){
  if(!groupStarted){groupStarted=true;setupGroup({$,node,button,request})}
 }
 refresh().then(initGroup).catch(()=>dialog('demo'))
+// Dictation only fills the composer. Sending and confirming stay explicit.
+let spoken=false
+const Speech=window.SpeechRecognition||window.webkitSpeechRecognition
+if(Speech){
+ const voice=$('voice')
+ voice.hidden=false
+ voice.title='Dictate in English or Hinglish. Your browser may send speech to its recognition service.'
+ voice.onclick=()=>{
+  if(busy||!confirm('Your browser may process speech online. Dictate one message and hear the reply aloud?'))return
+  const recognition=new Speech()
+  recognition.lang='en-IN'
+  recognition.onstart=()=>{voice.disabled=true;voice.textContent='Listening'}
+  recognition.onresult=e=>{
+   $('prompt').value=e.results[0][0].transcript
+   spoken=true
+   $('prompt').focus()
+  }
+  recognition.onerror=()=>bubble('Dictation unavailable. You can still type your request.')
+  recognition.onend=()=>{voice.disabled=false;voice.textContent='Mic'}
+  recognition.start()
+ }
+}

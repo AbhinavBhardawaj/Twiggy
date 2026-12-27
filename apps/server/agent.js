@@ -5,7 +5,7 @@ const yes=/^(yes|yes please|confirm|place order|haan|ha|ok|okay)[.! ]*$/i
 const cuisines=['south indian','north indian','street food','healthy','seafood','chinese','dessert']
 const words='chicken prawn curry rice paneer dosa biryani egg fried noodles roti salad chikki chaat chole pizza pasta burger tea coffee drink thali idli quinoa khichdi fish crab mutton dal paratha pav bhaji samosa rasmalai brownie jamun tikka lemon'.split(' ')
 export function parse(text){
- const t=text.toLowerCase().replace(/biryanis/g,'biryani').replace(/desserts/g,'dessert')
+ const t=text.toLowerCase().replace(/moongphali nahi/g,'no peanuts').replace(/do plate/g,'two').replace(/biryanis/g,'biryani').replace(/desserts/g,'dessert')
  const exclude_allergens=Object.entries(aliases).filter(([,v])=>new RegExp('(?:no |avoid |without |allergic to |exclude |allergy to )('+v+')\\b|\\b('+v+')[ -]free').test(t)).map(([k])=>k)
  const diet=/\bjain\b/.test(t)?'jain':/\beggetarian\b/.test(t)?'eggetarian':/\bveg(etarian)?\b/.test(t)&&!/non[ -]?veg/.test(t)?'veg':undefined
  const clean=t.replace(/(?:no |without |avoid |allergic to |exclude )\w+/g,'').replace(/\w+[ -]free/g,'')
