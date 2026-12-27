@@ -93,10 +93,16 @@ The recorded run used local HTTP, SQLite and deterministic ranking with a fixed 
 <!--results-->
 |Passed|Violations|Calls / task|p50|p95|Tokens / task|USD / task|Extra probes|
 |---|---|---|---|---|---|---|---|
-|35/40|0|5.05|41 ms|61 ms|0|0|3/3|
+|35/40|0|5.275|38 ms|67 ms|0|0|3/3|
 <!--end-->
 
 [Raw results and tool traces](docs/results.json) · [Failure and fix](docs/EVAL_FAILURE.md) · [Dataset audit](docs/DATA_NOTES.md)
+
+### Recovery after an unavailable request
+
+The original baseline was 35/40. The runner separately retries missed requests with new users and an explicit "add alternative" reply. The latest replay completed 4/5, including a ten-item substitution that needed a second approval. Case 34 had no eligible local option within the price cap and remained empty. A substitute never counts as the original requested item. See the recovery array in the raw JSON for each turn and database order count.
+
+For multi-item carts, try "make it three" and reply with the item number. A changed cart invalidates the selection. Substitute proposals preserve quantities and require selection before preview. An ordinary "yes" cannot select a substitute.
 
 Five tasks did not produce the requested order. Pune has no Biryani venue for 5 and 29. The requested Spice House 7 in 6 does not exist, and R007 is Dosa Junction 7. Mumbai and Hyderabad have no Desserts venue for 20 and 34. The agent offers an explicit alternative. The grader keeps these misses. Clarification and safe refusal tasks can pass without completing an order. The violation count covers the scripted assertions, not every possible instruction or kitchen risk.
 
