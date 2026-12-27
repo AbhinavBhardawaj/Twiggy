@@ -1,4 +1,4 @@
-export function setupGroup({$,node,button,request}){
+export function setupGroup({$,node,button,request,picture}){
  const dialog=$('group'),invite=location.hash.slice(1)
  let gid=/^[a-f0-9]{48}$/.test(invite)?invite:null
  let timer,pending,version,active=false,loading=false,order
@@ -16,10 +16,16 @@ export function setupGroup({$,node,button,request}){
  $('group-confirm').onclick=()=>act('confirm',{confirmation_id:pending})
  $('new-group').onclick=()=>{history.replaceState(null,'','/');location.reload()}
  function describe(parent,d){
-  const line=node(parent,'div',undefined,'line')
-  node(line,'strong',(d.quantity?d.quantity+' × ':'')+d.name+' · ₹'+d.price*(d.quantity||1))
-  node(line,'p',(d.for?'Added by '+d.for+' · ':'')+'Matches profile of '+(d.can_eat.join(', ')||'no one'))
-  return line
+  const line=node(parent,'div',undefined,'line item')
+  line.append(picture(d.name,'small'))
+  const box=node(line,'div')
+  node(box,'strong',(d.quantity?d.quantity+' × ':'')+d.name+' · ₹'+d.price*(d.quantity||1))
+  if(d.for)node(box,'p','Added by '+d.for)
+  const who=node(box,'div',undefined,'facts')
+  node(who,'span','Matches','fact')
+  for(const m of d.can_eat)node(who,'span',m,'tag')
+  if(!d.can_eat.length)node(who,'span','no one','fact')
+  return box
  }
  function reset(){
   pending=null
@@ -46,7 +52,9 @@ export function setupGroup({$,node,button,request}){
    history.replaceState(null,'','#'+gid)
    $('invite').value=location.href
    $('lobby').hidden=true;$('room').hidden=false
-   $('members').textContent=(x.shared?'Shared dishes':'Individual meals')+' · You are '+x.me+' · '+x.members.map(m=>m.label+(m.diet?' ('+[m.diet,...m.allergens].join(', ')+')':'')).join(' · ')
+   $('members').replaceChildren()
+   node($('members'),'span',x.shared?'Shared dishes':'Individual meals','fact')
+   for(const m of x.members)node($('members'),'span',m.label+(m.label===x.me?' (you)':'')+(m.diet?' · '+[m.diet,...m.allergens].join(', '):''),'tag')
    if(x.version!==version||action==='confirm'){reset();$('results').replaceChildren()}
    version=x.version
    const list=$('group-cart')

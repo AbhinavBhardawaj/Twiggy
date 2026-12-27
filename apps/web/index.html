@@ -12,7 +12,8 @@
 <div class="eyebrow"><i></i> Genie is ready</div>
 <h1>What sounds <em>good</em><br>right now?</h1>
 <p>Tell me what you're craving. I'll check your preferences and show you the total before you confirm.</p>
-<div class="ideas">
+<p class="tip" id="moment"></p>
+<div class="ideas" id="ideas">
 <button data-prompt="Something spicy under 300 in 30 minutes, no peanuts"><span aria-hidden="true">&#127798;&#65039;</span>Spicy under &#8377;300</button>
 <button data-prompt="A light Jain lunch"><span aria-hidden="true">&#129367;</span>Light Jain lunch</button>
 <button data-prompt="A dessert under 150"><span aria-hidden="true">&#127856;</span>Dessert under &#8377;150</button>
@@ -27,17 +28,17 @@
 </aside></main>
 <dialog id="account"><form id="profile"><div class="welcome">TWIGGY GENIE &nbsp; / &nbsp; DEMO KITCHEN</div>
 <div class="row"><h2 id="title">Welcome to Twiggy</h2><button type="button" id="dismiss">Close</button></div>
+<div id="modes" role="group" aria-label="How to start"><button type="button" data-mode="demo">Try a demo</button><button type="button" data-mode="signup">Create account</button><button type="button" data-mode="login">Sign in</button></div>
 <p id="hint">Choose your preferences for a sandbox session.</p>
 <div id="credentials"><label>Email<input type="email" name="email" autocomplete="email"></label><label>Password<input type="password" name="password" minlength="8" autocomplete="current-password"></label></div>
 <div id="prefs">
 <div class="grid"><label>City<select name="city"><option>Bengaluru</option><option>Mumbai</option><option>Hyderabad</option><option>Chennai</option><option>Delhi</option><option>Pune</option></select></label>
 <label>Diet<select name="diet"><option value="veg">Vegetarian</option><option value="jain">Jain</option><option value="eggetarian">Eggetarian</option><option value="nonveg">Non-veg</option></select></label></div>
-<label>Allergens, comma separated<input name="allergens" placeholder="Peanut, dairy"></label>
+<fieldset><legend>Avoid these allergens</legend><div id="allergy" class="chips"></div><label>Others, comma separated<input name="allergens" placeholder="Peanut, dairy"></label></fieldset>
 <label>Default budget (₹)<input name="budget" type="number" required min="1" max="1000000" value="500"></label>
 <label>Delivery address<input name="address" placeholder="City centre"></label></div>
 <p role="alert" id="warning"></p>
 <button id="save" class="primary wide">Start demo</button>
-<div id="modes"><button type="button" data-mode="signup">Create account</button><button type="button" data-mode="login">Sign in</button><button type="button" data-mode="demo">Demo</button></div>
 <div id="manage"><h3>Connect an MCP client</h3><code id="endpoint"></code><p>Use Streamable HTTP and a bearer token. Keep it private.</p><button type="button" id="issue">Issue token</button><button type="button" id="revoke">Revoke all</button><button type="button" id="logout">Sign out</button><textarea id="secret" readonly hidden aria-label="MCP token"></textarea></div>
 </form></dialog>
 <dialog id="group">
