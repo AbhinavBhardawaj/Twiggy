@@ -1,6 +1,6 @@
 {
-  "passed": 38,
-  "n": 38,
+  "passed": 39,
+  "n": 39,
   "mode": "rules",
   "rows": [
     {
@@ -969,6 +969,44 @@
             [
               "Masala Dosa (Large)",
               2
+            ]
+          ],
+          "placed": 0,
+          "ok": true,
+          "mode": "rules"
+        }
+      ]
+    },
+    {
+      "name": "remembered quantity expires",
+      "ok": true,
+      "log": [
+        {
+          "text": "make it two",
+          "kind": "ask",
+          "expected": "ask",
+          "items": [],
+          "placed": 0,
+          "ok": true,
+          "mode": "rules"
+        },
+        {
+          "text": "thanks",
+          "kind": "info",
+          "expected": "info",
+          "items": [],
+          "placed": 0,
+          "ok": true,
+          "mode": "rules"
+        },
+        {
+          "text": "order a dosa",
+          "kind": "preview",
+          "expected": "preview",
+          "items": [
+            [
+              "Masala Dosa (Large)",
+              1
             ]
           ],
           "placed": 0,

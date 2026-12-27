@@ -82,7 +82,7 @@ On Windows PowerShell set environment variables with `$env:GENIE_SDK='1'` and th
 
 Checkout works without a model. A model, when configured, proposes a search and picks from the returned shortlist. The host owns quantities, limits, swaps, previews, consent and cancellation.
 
-**Status: not yet measured with a real model.** The adapter is tested over HTTP against a stub that speaks Ollama's protocol. That proves the wiring, not model quality. The hosted demo runs on rules until a provider is configured.
+**Status: live, not yet benchmarked.** The deployment uses gemini-3.5-flash-lite through a free-tier key. On 27 December 2026 it planned real orders there, including a Hinglish request where it widened an empty search by itself. These are observations, not a benchmark. The hybrid scores stay pending until the Model evaluations workflow has run.
 
 ### Local, with Ollama
 
@@ -115,7 +115,7 @@ Railway cannot reach a laptop. Its trial limit of 1 GB per service is also too s
 ~~~sh
 npm test
 npm run evals            # 40 supplied intents
-npm run conversations    # 38 multi-turn regressions
+npm run conversations    # 39 multi-turn regressions
 npm run ablation         # guardrail ablation, local only
 npm run profile
 # With the FastAPI service running, test via a separate official Python MCP client
@@ -130,7 +130,7 @@ The recorded run used local HTTP, SQLite and deterministic ranking with a fixed 
 <!--results-->
 |Passed|Passed where available|Violations|Calls / task|p50|p95|Tokens / task|USD / task|Extra probes|
 |---|---|---|---|---|---|---|---|---|
-|34/40|34/34|0|5.35|11 ms|25 ms|0|0|3/3|
+|34/40|34/34|0|5.35|15 ms|23 ms|0|0|3/3|
 <!--end-->
 
 [Raw results and tool traces](docs/results.json) · [Failure and fix](docs/EVAL_FAILURE.md) · [Dataset audit](docs/DATA_NOTES.md)
@@ -143,7 +143,7 @@ The corrected result is **34/40**. For the other six, the oracle finds no open, 
 
 A separate replay accepts the offered alternative with a new user. 5/6 completed. Case 34 has no eligible option within its cap.
 
-[38 multi-turn conversations](packages/evals/conversations.js) cover edits, Hinglish, consent and cancellation, graded from database rows. They were written while fixing the agent, so treat them as regressions, not a held-out benchmark.
+[39 multi-turn conversations](packages/evals/conversations.js) cover edits, Hinglish, consent and cancellation, graded from database rows. They were written while fixing the agent, so treat them as regressions, not a held-out benchmark.
 
 ### Guardrail ablation
 

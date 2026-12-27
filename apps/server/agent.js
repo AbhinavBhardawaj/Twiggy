@@ -38,6 +38,9 @@ async function run(client,text,state,emit,model,usage){
  // Consent is single use. Any other message withdraws it before anything else happens.
  const pending=state.pending
  delete state.pending
+ // A quantity given before a question applies to the very next message only.
+ const want=state.want
+ delete state.want
  if(!state.order_id&&cart.last_order_id)state.order_id=cart.last_order_id
  let t=normalise(text)
  const offer=state.offer
@@ -192,7 +195,7 @@ async function run(client,text,state,emit,model,usage){
   if(/cheaper|spicier/.test(t)&&!a.query)a.query=base(old.name).toLowerCase().split(' ').filter(isDishWord).at(-1)
   if(!a.query&&!a.cuisine&&!a.min_spice&&a.max_spice===undefined&&!a.price)return ask('What should I replace '+old.name+' with?')
  }
- if(!edit&&state.want&&!a.counted)a.quantity=state.want
+ if(!edit&&want&&!a.counted)a.quantity=want
 
  // One more page of the last suggestion list.
  if(action==='more'){

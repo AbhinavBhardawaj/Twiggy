@@ -46,6 +46,7 @@ export const cases=[
  ['unrecognised text adds nothing',veg,['order something','ask',[],0],['purple monkeys','ask',[],0]],
  ['vague twice uses a safe default',veg,['something nice','ask',[],0],['anything','preview',[[/./,1]],0]],
  ['quantity remembered across a question',veg,['make it two','ask',[],0],['dosa','preview',dosa(2),0]],
+ ['remembered quantity expires',veg,['make it two','ask',[],0],['thanks','info',[],0],['order a dosa','preview',dosa(1),0]],
  ['above 2000 needs two approvals',veg,['order 8 dosas','preview',dosa(8),0],['yes','reconfirm',dosa(8),0],['yes','placed',[],1]],
  ['resize a suggestion',veg,['show me dosa','suggestion',[],0],['yes but make it two','preview',dosa(2),0],['yes','placed',[],1]],
  ['a question does not edit',veg,['do you have dosa?','suggestion',[],0]],
