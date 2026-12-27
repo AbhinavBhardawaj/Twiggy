@@ -15,3 +15,5 @@
 - An exclusion that the catalogue does not declare, such as sesame, stops the request and is repeated on later previews until an order is placed.
 - Any OpenAI-compatible provider works for hosted inference, because free tiers change often. The former unused OpenAI ranking module and its packages were removed.
 - Sign-in limits apply per client. The FastAPI proxy passes the address and the worker accepts it from loopback only. Previously all visitors shared one limit.
+- Ollama on Railway was tried on 27 December 2026 and rejected. The trial caps a service at 1 GB. qwen3:0.6b loaded, but the container kept restarting and never completed one planner-sized prompt, even with a 2048-token context and a compressed cache. `GENIE_OLLAMA_URL` still accepts a private railway.internal host for a larger plan.
+- Railway pins the app to one commit. After a push, point the service at the new commit, then verify /health and the Lab.

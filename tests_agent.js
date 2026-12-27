@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {createServer} from 'node:http'
 import {once} from 'node:events'
 import {parse,command,isYes,position} from './apps/server/language.js'
-import {decode,schema,configuredModel,provider} from './apps/server/planner.js'
+import {decode,schema,configuredModel,provider,ollama} from './apps/server/planner.js'
 import {relevant} from './packages/core/commerce.js'
 import {start} from './apps/server/index.js'
 import {post} from './apps/server/client.js'
@@ -62,6 +62,14 @@ test('hosted provider needs every setting and https',()=>{
   assert.equal(provider().kind,'hosted')
   assert.ok(!JSON.stringify(provider()).includes('"k"'))
  }finally{keys.forEach((k,i)=>saved[i]===undefined?delete process.env[k]:process.env[k]=saved[i])}
+})
+test('Ollama address stays on loopback or the private network',()=>{
+ const before=process.env.GENIE_OLLAMA_URL
+ try{
+  delete process.env.GENIE_OLLAMA_URL;assert.equal(ollama(),'http://127.0.0.1:11434')
+  process.env.GENIE_OLLAMA_URL='http://genie-llm.railway.internal:11434/x';assert.equal(ollama(),'http://genie-llm.railway.internal:11434')
+  for(const x of ['http://example.com','http://a.railway.internal.example.com','http://169.254.169.254']){process.env.GENIE_OLLAMA_URL=x;assert.throws(ollama)}
+ }finally{before===undefined?delete process.env.GENIE_OLLAMA_URL:process.env.GENIE_OLLAMA_URL=before}
 })
 // Exercises the real HTTP adapter against a stub that speaks Ollama's protocol. It does not measure a model.
 test('Ollama adapter sends a schema, records tokens and names its fallback reason',async t=>{

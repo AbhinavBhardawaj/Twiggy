@@ -1,6 +1,6 @@
 import {spawnSync} from 'node:child_process'
 import fs from 'node:fs'
-import {provider} from '../../apps/server/planner.js'
+import {provider,ollama} from '../../apps/server/planner.js'
 function run(...args){
  const r=spawnSync(process.execPath,['packages/evals/run.js',...args],{stdio:'inherit'})
  if(r.status!==0)throw Error('Evaluation incomplete. No comparison published.')
@@ -14,7 +14,7 @@ save()
 const p=provider()
 let available=p?.kind==='hosted'
 if(p?.kind==='local')try{
- const res=await fetch('http://127.0.0.1:11434/api/tags',{redirect:'error',signal:AbortSignal.timeout(2000)})
+ const res=await fetch(ollama()+'/api/tags',{redirect:'error',signal:AbortSignal.timeout(2000)})
  available=(await res.json()).models.some(m=>m.name===p.model||m.name===p.model+':latest')
 }catch{}
 if(!available){

@@ -13,7 +13,12 @@ const system = [
  'Examples: "kuch teekha khilao" -> {"tool":"search_restaurants","min_spice":4}. "south indian breakfast" -> {"tool":"search_restaurants","cuisine":"south indian"}. "kuch meetha" -> {"tool":"search_restaurants","cuisine":"dessert"}.'
 ].join('\n')
 const env=process.env
-const OLLAMA='http://127.0.0.1:11434'
+// Ollama has no authentication, so accept only this machine or Railway's private network.
+export function ollama(){
+ const url=new URL(env.GENIE_OLLAMA_URL||'http://127.0.0.1:11434')
+ if(!['127.0.0.1','localhost','[::1]'].includes(url.hostname)&&!/^[a-z0-9-]+\.railway\.internal$/.test(url.hostname))throw Error('GENIE_OLLAMA_URL must be loopback or a railway.internal host')
+ return url.origin
+}
 
 // Which provider is configured. Hosted wins only when all of its settings are present.
 export function provider(){
@@ -67,8 +72,8 @@ export async function configuredModel(input){
  const p=provider(),{format,...data}=input
  const messages=[{role:'system',content:system},{role:'user',content:JSON.stringify(data)}]
  if(p.kind==='local'){
-  const x=await send(OLLAMA+'/api/chat',{model:p.model,stream:false,format,think:false,keep_alive:'30m',messages,
-   options:{temperature:0,num_predict:160,num_ctx:4096}},{},p.timeout)
+  const x=await send(ollama()+'/api/chat',{model:p.model,stream:false,format,think:false,keep_alive:'30m',messages,
+   options:{temperature:0,num_predict:160,num_ctx:2048}},{},p.timeout)
   return {output:x.message?.content,inputTokens:x.prompt_eval_count,outputTokens:x.eval_count}
  }
  spend()
