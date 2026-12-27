@@ -21,10 +21,10 @@ export function start({storage,port=0,path=':memory:',clock=Date.now,speed=1,hos
    const origin=req.headers.origin
    if(origin&&origin!=='https://'+req.headers.host&&origin!=='http://'+req.headers.host&&origin!==process.env.PUBLIC_ORIGIN)return send(403,{error:'Origin denied'})
    if(url==='/health')return send(200,{restaurants:s.R.size,dishes:s.D.size})
-   if(['/', '/app.js','/style.css','/lab','/lab.js','/group.js'].includes(url)){
+   if(['/', '/app.js','/art.js','/style.css','/lab','/lab.js','/group.js'].includes(url)){
     const file=url==='/'?'/index.html':url==='/lab'?'/lab.html':url
     const bytes=readFileSync(new URL('../web'+file,import.meta.url))
-    res.setHeader('Content-Type',({'/':'text/html','/lab':'text/html','/lab.js':'text/javascript','/group.js':'text/javascript','/app.js':'text/javascript','/style.css':'text/css'})[url]+'; charset=utf-8')
+    res.setHeader('Content-Type',({'/':'text/html','/lab':'text/html','/lab.js':'text/javascript','/group.js':'text/javascript','/app.js':'text/javascript','/art.js':'text/javascript','/style.css':'text/css'})[url]+'; charset=utf-8')
     return res.end(bytes)
    }
    const bearer=req.headers.authorization?.match(/^Bearer (\S+)$/i)?.[1]
@@ -38,10 +38,14 @@ export function start({storage,port=0,path=':memory:',clock=Date.now,speed=1,hos
    if(req.method!=='POST'){res.setHeader('Allow','POST');return send(405,{})}
    if(!req.headers['content-type']?.startsWith('application/json'))return send(415,{})
    if(publicRoute){
-    const key=req.socket.remoteAddress+url,now=Date.now()
+    const peer=req.socket.remoteAddress
+    // Only the loopback FastAPI proxy may name the original client.
+    const client=/^(::1|(::ffff:)?127\.0\.0\.1)$/.test(peer)&&req.headers['x-twiggy-client']||peer
+    const key=client+url,now=Date.now()
     const hits=(limits.get(key)||[]).filter(t=>now-t<60000)
     if(hits.length>=(url.endsWith('token')?240:20))return send(429,{error:'Retry in one minute.'})
     limits.set(key,[...hits,now])
+    if(limits.size>5000)for(const [k,v] of limits)if(now-v.at(-1)>60000)limits.delete(k)
    }
    let raw=''
    req.setEncoding('utf8')
@@ -83,15 +87,18 @@ export function start({storage,port=0,path=':memory:',clock=Date.now,speed=1,hos
     if(busy.has(uid))return send(409,{error:'Please wait for the previous turn.'})
     busy.add(uid)
     const token=await c.issue(uid)
+    let beat
     try{
      const {turn}=await import('./agent.js')
      res.setHeader('Content-Type','text/event-stream')
+     // Comment lines keep proxies from closing a slow model turn.
+     beat=setInterval(()=>res.write(': waiting\n\n'),10000)
      const emit=x=>res.write('data: '+JSON.stringify(x)+'\n\n')
      const state=JSON.parse((await s.one('SELECT state FROM chats WHERE uid=?',uid))?.state||'{}')
      const result=await turn('http://127.0.0.1:'+server.address().port,token,a.text,state,emit)
      await s.run('INSERT INTO chats VALUES(?,?) ON CONFLICT(uid) DO UPDATE SET state=excluded.state',uid,JSON.stringify(state))
      emit({result});return res.end()
-    }finally{busy.delete(uid);await s.run('DELETE FROM api_tokens WHERE hash=?',hash(token))}
+    }finally{clearInterval(beat);busy.delete(uid);await s.run('DELETE FROM api_tokens WHERE hash=?',hash(token))}
    }
    send(404,{error:'Unknown route'})
   }catch(e){

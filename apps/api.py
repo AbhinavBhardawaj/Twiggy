@@ -6,9 +6,10 @@ from contextlib import asynccontextmanager
 from typing import Literal
 
 import httpx
-from fastapi import FastAPI, Request, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
+
 
 @asynccontextmanager
 async def lifespan(app):
@@ -45,7 +46,9 @@ class Profile(BaseModel):
     coords: tuple[float, float] | None = None
 
 def headers(req):
-    return {k: v for k, v in req.headers.items() if k in
+    # Railway sets X-Real-IP. The worker accepts this name from loopback only.
+    client_ip = req.headers.get("x-real-ip") or (req.client.host if req.client else "unknown")
+    return {"x-twiggy-client": client_ip[:64]} | {k: v for k, v in req.headers.items() if k in
             {"host", "content-type", "cookie", "authorization", "origin", "accept", "mcp-protocol-version"}}
 
 async def forward(req, body=None):
@@ -95,7 +98,7 @@ async def mcp(request: Request):
 
 @app.api_route("/{route:path}", methods=["GET", "POST"])
 async def commerce(route: str, request: Request):
-    if route not in {"", "app.js", "lab", "lab.js", "group.js", "style.css", "health", "api/chat", "api/profile", "api/login",
+    if route not in {"", "app.js", "art.js", "lab", "lab.js", "group.js", "style.css", "health", "api/chat", "api/profile", "api/login",
                      "api/group", "api/demo", "api/signup", "api/logout", "api/token", "api/revoke"} and not route.startswith("api/tools/"):
         raise HTTPException(404)
     return await forward(request)

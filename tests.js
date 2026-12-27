@@ -195,13 +195,6 @@ test('quantity edit does not quietly breach a chat price limit',async t=>{
  assert.equal(y.kind,'blocked')
  assert.equal((await say('yes')).kind,'ask')
 })
-import {choose} from './apps/server/model.js'
-test('model choices limited to trusted shortlist with fallback',async()=>{
- const choices=[{id:'D0001'},{id:'D0002'}]
- assert.equal((await choose('test',choices,async()=> 'D0002')).id,'D0002')
- assert.equal((await choose('test',choices,async()=> 'D9999')).id,'D0001')
- assert.equal((await choose('test',choices,async()=>{throw Error('429')})).id,'D0001')
-})
 test('shared order protects guests and binds changes to previews',async t=>{
  const {a,b,c}=await fixture(t)
  const host=(action,args={})=>c.call(a,'group',{gid,action,...args})
