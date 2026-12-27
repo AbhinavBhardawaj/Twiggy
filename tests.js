@@ -263,3 +263,80 @@ test('unavailable requests keep quantity, require selection and reject stale off
  assert.equal((await say('add alternative')).kind,'blocked')
  assert.equal((await call('view_cart')).items.length,1)
 })
+test('restricted model loop uses real search, remembers context and keeps browsing read-only',async t=>{
+ const {base}=await app(t)
+ const {token}=await post(base,'/api/eval/token',{...p,address:'Hidden Road 123'})
+ const state={},events=[]
+ const model=async input=>{
+  assert.ok(!JSON.stringify(input).includes('Hidden Road'))
+  assert.ok(!input.tools.place_order&&!input.tools.cancel_order&&!input.tools.add_to_cart)
+  const output=input.matches?{tool:'suggest',args:{dish_id:input.matches.dishes[0].id}}:{tool:'search_restaurants',args:{query:'dosa'}}
+  return {output:JSON.stringify(output),inputTokens:31,outputTokens:9}
+ }
+ const reply=await turn(base,token,'show me breakfast',state,e=>events.push(e.name),model)
+ assert.equal(reply.kind,'suggestion')
+ assert.equal(reply.usage.mode,'model')
+ assert.equal(reply.usage.inputTokens,62)
+ assert.deepEqual(events,['view_cart','search_restaurants'])
+ assert.equal(state.history[0].outcome,'suggestion')
+ assert.equal((await turn(base,token,'add it',state,()=>{},model)).kind,'preview')
+})
+test('model cannot approve or mutate twice on fallback',async t=>{
+ const {base,s}=await app(t)
+ const {token}=await post(base,'/api/eval/token',p)
+ const state={}
+ const reject=async()=>({output:JSON.stringify({tool:'place_order',args:{}})})
+ const x=await turn(base,token,'order a dosa',state,()=>{},reject)
+ assert.equal(x.usage.mode,'fallback')
+ assert.equal(x.kind,'preview')
+ assert.equal(x.data.items[0].quantity,1)
+ assert.equal(s.all('SELECT * FROM orders').length,0)
+ const y=await turn(base,token,'yes',state,()=>{},async()=>assert.fail('approval must bypass inference'))
+ assert.equal(y.kind,'placed')
+})
+test('model requests are bounded, preserve filters, and cannot invent dish IDs',async t=>{
+ const {base}=await app(t)
+ const {token}=await post(base,'/api/eval/token',p)
+ const state={}
+ const model=async x=>{
+  assert.ok(x.tools.add_to_cart||!x.matches)
+  const output=x.matches?{tool:'add_to_cart',args:{dish_id:'D9999'}}:{tool:'search_restaurants',args:{query:'chicken'}}
+  return {output:JSON.stringify(output),inputTokens:10,outputTokens:2}
+ }
+ const result=await turn(base,token,'order dosa under 400',state,()=>{},model)
+ assert.equal(result.usage.mode,'fallback')
+ assert.match(result.data.items[0].name,/Dosa/)
+ assert.ok(result.data.total<=400)
+})
+test('approved capability selects only a listed dish and runs one host preview',async t=>{
+ const {base}=await app(t)
+ const {token}=await post(base,'/api/eval/token',p)
+ const calls=[]
+ const model=async x=>{
+  const output=x.matches?{tool:'add_to_cart',args:{dish_id:x.matches.dishes[0].id}}:{tool:'search_restaurants',args:{query:'idli'}}
+  return {output:JSON.stringify(output),inputTokens:30,outputTokens:7}
+ }
+ const r=await turn(base,token,'bring me a southern breakfast',{},e=>calls.push(e.name),model)
+ assert.equal(r.kind,'preview')
+ assert.equal(r.usage.mode,'model')
+ assert.deepEqual(calls,['view_cart','search_restaurants','add_to_cart','preview_order'])
+})
+test('eight prior requests survive JSON storage and a model outage does not place an order',async t=>{
+ const {base,s}=await app(t)
+ const {token}=await post(base,'/api/eval/token',p)
+ let state={}
+ for(let i=0;i<9;i++){
+  await turn(base,token,'something nice'+i,state,()=>{},null)
+  state=JSON.parse(JSON.stringify(state))
+ }
+ const seen=[]
+ const result=await turn(base,token,'show dosa',state,()=>{},async input=>{
+  seen.push(...input.history)
+  throw new Error('offline')
+ })
+ assert.equal(seen.length,8)
+ assert.equal(seen[0].request,'something nice1')
+ assert.equal(result.usage.mode,'fallback')
+ assert.equal(result.kind,'suggestion')
+ assert.equal(s.all('SELECT * FROM orders').length,0)
+})

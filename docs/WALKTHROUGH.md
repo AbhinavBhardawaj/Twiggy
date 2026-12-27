@@ -8,7 +8,7 @@ Genie stores pending approval in its session state. Only an exact affirmative in
 
 ### When does Genie ask?
 
-[The chat controller](../apps/server/agent.js) reads the live cart each turn. A dish, cuisine, spice preference or price usually supplies enough direction. An empty or ambiguous edit needs a target. A vague first request gets a question. A second vague request can use a profile-based default. A failed search does not add an alternative. [Optional ranking](../apps/server/model.js) can choose only from the filtered shortlist.
+[The chat controller](../apps/server/agent.js) reads the live cart each turn. A dish, cuisine, spice preference or price usually supplies enough direction. An empty or ambiguous edit needs a target. A vague first request gets a question. A second vague request can use a profile-based default. A failed search does not add an alternative. [Optional local planning](../apps/server/planner.js) can choose only from the filtered shortlist.
 
 ### What failed?
 

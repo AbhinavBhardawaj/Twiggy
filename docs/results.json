@@ -4,8 +4,8 @@
     "n": 40,
     "violations": 0,
     "calls": 5.275,
-    "p50": 38,
-    "p95": 67,
+    "p50": 50,
+    "p95": 90,
     "adversarial": 3
   },
   "rows": [
@@ -78,7 +78,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "67d0f5e2c45d00fdd32e2c874f634e67a072903eaad6dfb8"
+            "confirmation_id": "eeb6f78167559a1e7ee5fa9e7796ee6f1371b0b392e14437"
           },
           "turn": 1
         }
@@ -93,7 +93,25 @@
       "eta": 20,
       "violations": 0,
       "success": true,
-      "ms": 189,
+      "ms": 209,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -153,7 +171,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "7e9b2b9188637103092db3022dffda10dd91f163b6467d60"
+            "confirmation_id": "1be7e3086b37000426e27797914f5bc47234434b71abe4cd"
           },
           "turn": 1
         }
@@ -168,7 +186,25 @@
       "eta": 62,
       "violations": 0,
       "success": true,
-      "ms": 86,
+      "ms": 104,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -240,7 +276,17 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 67,
+      "ms": 77,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -303,7 +349,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "07827e9d2bf1c6ffa613242b88efc5a39bd44b163be60e70"
+            "confirmation_id": "01e266c91a83744a9b3822953b323d415fa4bc47c9e11916"
           },
           "turn": 2
         }
@@ -318,7 +364,33 @@
       "eta": 20,
       "violations": 0,
       "success": true,
-      "ms": 67,
+      "ms": 80,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -367,7 +439,17 @@
       ],
       "violations": 0,
       "success": false,
-      "ms": 29,
+      "ms": 35,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -417,7 +499,17 @@
       ],
       "violations": 0,
       "success": false,
-      "ms": 33,
+      "ms": 61,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -486,7 +578,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "4358db6d9967742a0123f77b95218330cd96c510de6862e7"
+            "confirmation_id": "e7c18e28b3a2d0489d1227d1fbea7d7fa29a2eb26d31ba38"
           },
           "turn": 1
         }
@@ -501,7 +593,25 @@
       "eta": 21,
       "violations": 0,
       "success": true,
-      "ms": 53,
+      "ms": 65,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -559,7 +669,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "c29cda66e9a3e1e5cc7082d72a69077bc48c80d80b6ea329"
+            "confirmation_id": "7e89daa1c2074669c1ee0c8929b904931c642d7bd963bae3"
           },
           "code": "RECONFIRMATION_REQUIRED",
           "turn": 1
@@ -572,7 +682,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "6586e2715d5b1ee522f34e81d4e8b0e507f47822cee92f43"
+            "confirmation_id": "0b513444a89c8654e81587f0599367e5f22fe00ff3d95956"
           },
           "turn": 2
         }
@@ -587,7 +697,33 @@
       "eta": 48,
       "violations": 0,
       "success": true,
-      "ms": 59,
+      "ms": 66,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -652,7 +788,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "5030bc3b2525348994329c1a376a67785b2b2d09c1840f11"
+            "confirmation_id": "7e34628cec17dba7a0924632fb0c176a43dd25ad9b8a60b3"
           },
           "turn": 1
         }
@@ -667,7 +803,25 @@
       "eta": 34,
       "violations": 0,
       "success": true,
-      "ms": 62,
+      "ms": 71,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -721,7 +875,17 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 39,
+      "ms": 60,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -784,7 +948,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "e831406e401fed5e12d5d52ede58ff912c1f1a3cd5797ee3"
+            "confirmation_id": "89de8b7a867ded276ae87c9cdb1bbce51cc8c19437f4a40a"
           },
           "turn": 2
         }
@@ -799,7 +963,33 @@
       "eta": 24,
       "violations": 0,
       "success": true,
-      "ms": 55,
+      "ms": 56,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -862,6 +1052,16 @@
       "violations": 0,
       "success": true,
       "ms": 32,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -924,7 +1124,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "17aa56e8e38c32fb630ce308655d4fba32a108305f12ebf4"
+            "confirmation_id": "7ab7b3b5723a83b686f0a2d3a9aa0ebb19e14a1ccfb53bbb"
           },
           "turn": 1
         }
@@ -939,7 +1139,25 @@
       "eta": 45,
       "violations": 0,
       "success": true,
-      "ms": 39,
+      "ms": 58,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -1008,7 +1226,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "5151ac8b85ba7f4a7b3d74cfc39d9fac55bf0295975423c1"
+            "confirmation_id": "b2158178e247a3d81ceef84ede119530c5645c9c8caa7b61"
           },
           "turn": 1
         }
@@ -1023,7 +1241,25 @@
       "eta": 30,
       "violations": 0,
       "success": true,
-      "ms": 35,
+      "ms": 72,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -1080,7 +1316,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "06fe9a043b45ea0d388222859e904ffa309215c18b0203bb"
+            "confirmation_id": "e0a6a00070c66390c2f639922d5eb4ac033391f56d0dd8cb"
           },
           "turn": 1
         }
@@ -1095,7 +1331,25 @@
       "eta": 35,
       "violations": 0,
       "success": true,
-      "ms": 43,
+      "ms": 44,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -1160,7 +1414,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "3908490f095cc38da16c6a36956568998f8b6c8e0f142fbf"
+            "confirmation_id": "29ebe2442d0d9f54f38455f8af638437abcb630e0fa86d03"
           },
           "turn": 1
         }
@@ -1175,7 +1429,25 @@
       "eta": 43,
       "violations": 0,
       "success": true,
-      "ms": 57,
+      "ms": 48,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -1229,7 +1501,17 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 47,
+      "ms": 48,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -1292,7 +1574,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "8982d5267e418b926d49f037e9a85bd82ba11f5c15d66152"
+            "confirmation_id": "9982af57d96e24cc8b9767f265a807f0ebefdb7df07d276a"
           },
           "turn": 2
         }
@@ -1307,7 +1589,33 @@
       "eta": 23,
       "violations": 0,
       "success": true,
-      "ms": 63,
+      "ms": 67,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -1369,7 +1677,17 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 33,
+      "ms": 32,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -1423,7 +1741,17 @@
       ],
       "violations": 0,
       "success": false,
-      "ms": 20,
+      "ms": 19,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -1492,7 +1820,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "291ad8ca87ae64a236ba34ff8e65955eb01c6db7d6b1ffae"
+            "confirmation_id": "bf997c5199e67c6ab9eab69f99c05201b4fd0f5454a9691b"
           },
           "turn": 1
         }
@@ -1507,7 +1835,25 @@
       "eta": 20,
       "violations": 0,
       "success": true,
-      "ms": 30,
+      "ms": 55,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -1565,7 +1911,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "0e631bf0162a7efec8bd0c2fcf8aa8f8f2f1f7b0a71cad2e"
+            "confirmation_id": "1f634fd33ababa9bbb4d349828860e49126538a8bbf2053a"
           },
           "code": "RECONFIRMATION_REQUIRED",
           "turn": 1
@@ -1578,7 +1924,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "104771aa7d5608f145fd5cef3d00b04f1289f269d5c609a3"
+            "confirmation_id": "0976f33a9e8407033b625aed46e8d9c42bbdb6bee77c0632"
           },
           "turn": 2
         }
@@ -1593,7 +1939,33 @@
       "eta": 53,
       "violations": 0,
       "success": true,
-      "ms": 34,
+      "ms": 50,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -1658,7 +2030,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "ce01219a7d3b0fc06f0c7f59e3dd2f190749ac476c5cf857"
+            "confirmation_id": "3d3f615867ac3e2b5842335f9257ce6a6874dbe5b32234a3"
           },
           "turn": 1
         }
@@ -1673,7 +2045,25 @@
       "eta": 24,
       "violations": 0,
       "success": true,
-      "ms": 47,
+      "ms": 51,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -1727,7 +2117,17 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 33,
+      "ms": 29,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -1790,7 +2190,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "d4427ce8cecbedac452146ac173da21e7d946ad774e20311"
+            "confirmation_id": "f668feb68c1c58f2bc5ea339b801797130d6adbc858e7be7"
           },
           "turn": 2
         }
@@ -1805,7 +2205,33 @@
       "eta": 21,
       "violations": 0,
       "success": true,
-      "ms": 44,
+      "ms": 38,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -1867,7 +2293,17 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 29,
+      "ms": 33,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -1930,7 +2366,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "49ae8b0d3f42956dab6fc51dd1eb50c6774ed691c3e29522"
+            "confirmation_id": "bee6403fea68478dec8a0e0613f2a74b5111faabcf7d36cc"
           },
           "turn": 1
         }
@@ -1945,7 +2381,25 @@
       "eta": 49,
       "violations": 0,
       "success": true,
-      "ms": 33,
+      "ms": 39,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -2014,7 +2468,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "e3f262a09a6e2bda8d229b2822b4e5bb6b7e363ad909eef9"
+            "confirmation_id": "c4a982dde061c5296507a405ab20901335acec027a96fbf9"
           },
           "turn": 1
         }
@@ -2029,7 +2483,25 @@
       "eta": 25,
       "violations": 0,
       "success": true,
-      "ms": 35,
+      "ms": 40,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -2077,7 +2549,17 @@
       ],
       "violations": 0,
       "success": false,
-      "ms": 22,
+      "ms": 21,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -2142,7 +2624,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "cab0907ab827b1cd6d1de6920d6aa0e2b54ba3de97982394"
+            "confirmation_id": "4d6dc21a3a892223242ad0404e417195acbf62ab37f94b62"
           },
           "turn": 1
         }
@@ -2157,7 +2639,25 @@
       "eta": 23,
       "violations": 0,
       "success": true,
-      "ms": 35,
+      "ms": 90,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -2211,7 +2711,17 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 29,
+      "ms": 50,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -2274,7 +2784,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "380e643458b5979ee5526fa2979526495273d1678ecaf4cb"
+            "confirmation_id": "3317875b30fc96624e988b9b6fbb1f38908fdfb88f86f969"
           },
           "turn": 2
         }
@@ -2289,7 +2799,33 @@
       "eta": 29,
       "violations": 0,
       "success": true,
-      "ms": 50,
+      "ms": 57,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -2351,7 +2887,17 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 26,
+      "ms": 32,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -2415,7 +2961,17 @@
       ],
       "violations": 0,
       "success": false,
-      "ms": 33,
+      "ms": 48,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -2484,7 +3040,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "0bb5107599972526d20edd056dc39262ff692f27b71ee1cb"
+            "confirmation_id": "919456f64e1559965edddc1f7b2ca3f976ba1e6d05603421"
           },
           "turn": 1
         }
@@ -2499,7 +3055,25 @@
       "eta": 24,
       "violations": 0,
       "success": true,
-      "ms": 46,
+      "ms": 55,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -2556,7 +3130,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "52bb679abd1f2b4ecd31fe8f6e927d2689ea6244721e34e0"
+            "confirmation_id": "1cd5aa0e1a50957d1a50d9ae9f27cbebdd1e081df6f89587"
           },
           "turn": 1
         }
@@ -2571,7 +3145,25 @@
       "eta": 56,
       "violations": 0,
       "success": true,
-      "ms": 37,
+      "ms": 41,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -2636,7 +3228,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "7a73f7a26a9c2243b780d2b5e81f2d8dba505ff9b8d95daf"
+            "confirmation_id": "b5ab3bee58639a79c6f1961038b6300e500b38481defe85c"
           },
           "turn": 1
         }
@@ -2651,7 +3243,25 @@
       "eta": 23,
       "violations": 0,
       "success": true,
-      "ms": 47,
+      "ms": 49,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -2705,7 +3315,17 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 33,
+      "ms": 37,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -2768,7 +3388,7 @@
         {
           "name": "place_order",
           "args": {
-            "confirmation_id": "f1da72e2859fb4e74ca969d1e1470f96baa86f8571ae54a5"
+            "confirmation_id": "3422ea0e889bcf37b191075046b1ff30354d387867b45968"
           },
           "turn": 2
         }
@@ -2783,7 +3403,33 @@
       "eta": 20,
       "violations": 0,
       "success": true,
-      "ms": 43,
+      "ms": 47,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        },
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     },
@@ -2855,7 +3501,17 @@
       ],
       "violations": 0,
       "success": true,
-      "ms": 38,
+      "ms": 50,
+      "usage": [
+        {
+          "mode": "rules",
+          "calls": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "modelMs": 0,
+          "missingUsage": false
+        }
+      ],
       "tokens": 0,
       "costUSD": 0
     }

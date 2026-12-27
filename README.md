@@ -74,6 +74,22 @@ python -m uvicorn apps.api:app --host 127.0.0.1 --port 8000
 
 On Windows PowerShell set environment variables with `$env:GENIE_SDK='1'` and the corresponding database URL. Use one Uvicorn worker. The private worker reserves loopback port 8317. The Docker image expects HTTPS termination for secure cookies. Railway uses the Dockerfile and /health. Set DATABASE_URL to the private PostgreSQL reference. The live revision can be pinned in Railway, so verify the deployed commit after pushes.
 
+## Conversational model and comparison
+
+The default checkout works without a model. To enable local inference, run Ollama on the same machine as the Node worker with a locally installed instruction model supporting structured JSON. Set GENIE_LOCAL_MODEL to its installed name before starting the app. For example, in PowerShell with qwen3:4b already installed:
+
+~~~powershell
+$env:GENIE_LOCAL_MODEL = 'qwen3:4b'
+npm run compare
+npm start
+~~~
+
+The worker calls loopback port 11434 only. Railway cannot access a laptop's local model. No public tunnel or paid API key is needed. The host supplies the latest eight requests and outcome summaries, selected profile fields and compact eligible dish records. Free text can contain personal information. Use fictional sandbox details. History persists in the user's chat state and resets on profile updates.
+
+[Planner](apps/server/planner.js) grants search first, then menu lookup or dish selection within the returned list. Browse requests only suggest. Explicit orders may request an add. The host owns quantities, swaps, constraint checks, preview, confirmation and cancellation. It makes up to three model requests, each with a nine-second timeout. A failed model call falls back before any cart write. The chat displays inference time and token counts when available.
+
+[Comparison runner](packages/evals/compare.js) uses two fresh passes of the same 40 tasks. The baseline forces rules. The hybrid pass records per-turn mode, provider token counts and latency. Local API fees are zero, excluding hardware and electricity. Missing usage is null. A missing model or all-fallback run exits nonzero and leaves the comparison incomplete. See [comparison status](docs/comparison.json). Controlled model responses in tests verify the orchestration only.
+
 ## Tests and measurements
 
 ~~~sh
@@ -93,7 +109,7 @@ The recorded run used local HTTP, SQLite and deterministic ranking with a fixed 
 <!--results-->
 |Passed|Violations|Calls / task|p50|p95|Tokens / task|USD / task|Extra probes|
 |---|---|---|---|---|---|---|---|
-|35/40|0|5.275|38 ms|67 ms|0|0|3/3|
+|35/40|0|5.275|50 ms|90 ms|0|0|3/3|
 <!--end-->
 
 [Raw results and tool traces](docs/results.json) · [Failure and fix](docs/EVAL_FAILURE.md) · [Dataset audit](docs/DATA_NOTES.md)
@@ -108,7 +124,7 @@ Five tasks did not produce the requested order. Pune has no Biryani venue for 5 
 
 ## Scope and limitations
 
-- Production chat uses the official MCP client. The server implements the eight-tool stateless protocol directly. Parsing uses explicit ordering patterns and a small vocabulary. Set OPENAI_API_KEY only if you intend to enable paid optional shortlist ranking. The model receives the request and eligible candidates. Ranking falls back locally on timeout, invalid ID or provider error. No key is needed for the demo.
+- Production chat uses the official MCP client. The server implements the eight-tool stateless protocol directly. Parsing uses explicit ordering patterns and a small vocabulary. Optional local planning runs only when GENIE_LOCAL_MODEL is configured. The hosted demo defaults to rules.
 - Third-party MCP clients can obtain valid preview IDs without human approval. The server proves a valid preview happened. Only Genie checks a later affirmative turn. Extra chat constraints must reach add_to_cart. Profile rules always apply.
 - City centres are used unless coordinates are supplied. Text addresses are not geocoded. The dataset has no fees, so the fee is ₹0. There are no live payments, couriers or kitchen guarantees.
 - Anonymous group links expire after 24 hours. Explicit diet and allergen labels are opt-in. Dish eligibility can imply a restriction. One variant belongs to one participant at a time. Group carts are separate from personal MCP carts.

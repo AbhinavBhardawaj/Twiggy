@@ -9,7 +9,8 @@
     "start": "node apps/server/index.js",
     "test": "node --test tests.js",
     "evals": "node packages/evals/run.js",
-    "profile": "node profile.js"
+    "profile": "node profile.js",
+    "compare": "node packages/evals/compare.js"
   },
   "dependencies": {
     "pg": "^8.13.1",

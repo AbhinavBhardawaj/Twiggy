@@ -123,6 +123,12 @@ async function change(d,delta){
 function display(event){
  if(event.error)return bubble(event.error)
  const {name,result}=event
+ if(!name&&result.usage?.calls){
+  const u=result.usage
+  const label=u.mode==='model'?'Local model':'Rules fallback'
+  const tokens=u.missingUsage?'usage unavailable':(u.inputTokens+u.outputTokens)+' tokens'
+  node(messages,'small',label+' / '+u.calls+' calls / '+u.modelMs+' ms / '+tokens)
+ }
  if(!name&&spoken&&result.message&&window.speechSynthesis){
   spoken=false
   const utterance=new SpeechSynthesisUtterance(result.message)

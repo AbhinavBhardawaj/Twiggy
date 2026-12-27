@@ -1,4 +1,4 @@
-import {choose} from './model.js'
+import {localModel,metrics,plan} from './planner.js'
 import {connect} from './client.js'
 import {aliases} from '../../packages/core/policy.js'
 const yes=/^(yes|yes please|confirm|place order|haan|ha|ok|okay)[.! ]*$/i
@@ -22,12 +22,21 @@ export function parse(text){
  const max_spice=/mild|not spicy/.test(t)?2:undefined
  return {query,cuisine,diet,exclude_allergens,quantity,price,max_eta,min_spice,max_spice,light:/light|healthy/.test(t)}
 }
-export async function turn(base,token,text,state={},emit=()=>{}){
+export async function turn(base,token,text,state={},emit=()=>{},model=process.env.GENIE_LOCAL_MODEL?localModel:null){
  const client=process.env.GENIE_SDK==='1'?await (await import('./sdk.js')).sdk(base,token):await connect(base,token)
- try{return await run(client,text,state,emit)}
+ const usage=metrics()
+ try{
+  const reply=await run(client,text,state,emit,model,usage)
+  if(usage.calls&&usage.mode==='rules')usage.mode='fallback'
+  const summary={request:text.slice(0,400),outcome:reply.kind,
+   items:reply.data?.items?.map(d=>d.name).slice(0,5),suggestion:reply.data?.name}
+  state.history=[...(state.history||[]),summary].slice(-8)
+  reply.usage=usage
+  return reply
+ }
  finally{await client.close?.()}
 }
-async function run(client,text,state,emit){
+async function run(client,text,state,emit,model,usage){
  let steps=0
  async function call(name,args={}){
   if(++steps>8)throw Error('Step limit')
@@ -129,7 +138,13 @@ async function run(client,text,state,emit){
   a.quantity=old.quantity
   if(t.includes('less spicy')){a.max_spice=old.spice_level-1;a.min_spice=undefined}
  }
- if(!edit&&!a.query&&!a.price&&!a.cuisine&&!a.diet&&!a.min_spice&&!a.max_spice&&!a.light&&!asked)
+ const browse=/\b(show|browse|recommend|suggest|options|available|menu|find|list|dikhao)\b/.test(t)&&!/\b(add|order|get me)\b/.test(t)
+ const explicit=/\b(add|order|get me|bring|mangao|khilao)\b/.test(t)&&!/\b(no|never|not|don't|dont)\s+(?:add|order|bring|get)\b/.test(t)
+ const denied=/\b(never|not|don't|dont|no)\s+(?:add|order|bring|get)\b/.test(t)
+ if(denied)return say('edit','No items added. Your cart is unchanged.')
+ const vague=/^(?:something nice|anything|order something|hi|hello|hungry|kuch bhi)[.! ]*$/.test(t)
+ const useModel=model&&!edit&&!vague
+ if(!useModel&&!edit&&!a.query&&!a.price&&!a.cuisine&&!a.diet&&!a.min_spice&&!a.max_spice&&!a.light&&!asked)
   return ask('What flavour, cuisine or budget would you like?')
  const remaining=cart.total-(old?old.price*old.quantity:0)
  const max_price=a.price?Math.floor((a.price-remaining)/a.quantity):undefined
@@ -138,9 +153,21 @@ async function run(client,text,state,emit){
  if(a.light)params.sort='price'
  if(params.max_price<0||params.max_spice<0)return say('blocked','No lower option is possible. Your cart is unchanged.')
  if(params.max_eta===0||a.price===0)return say('blocked','No available match at zero price or delivery time.')
- const results=await call('search_restaurants',params)
- if(results.code)return error(results)
- const dish=await choose(t,results.dishes.filter(x=>x.id!==old?.id))
+ const proposal=useModel?await plan({model,usage,state,cart,text,params,call,canAdd:explicit&&!browse}):null
+ if(proposal?.tool==='clarify'&&!asked)return ask('What dish, cuisine or budget should I use?')
+ if(!proposal&&!edit&&!asked&&!a.query&&!a.price&&!a.cuisine&&!a.diet&&!a.min_spice&&!a.max_spice&&!a.light)
+  return ask('Which dish or cuisine would you like?')
+ let dish=proposal?.dish
+ if(!dish){
+  const results=await call('search_restaurants',params)
+  if(results.code)return error(results)
+  dish=results.dishes.find(x=>x.id!==old?.id)
+ }
+ if(dish&&(browse||proposal?.tool==='suggest'||useModel&&!explicit)){
+  state.offerVersion=cart.version
+  state.offer={...filter,dish_id:dish.id,quantity:a.quantity}
+  return say('suggestion',dish.name+' costs INR '+dish.price+' each, ETA '+dish.eta+' min. Say "add it" to review.',dish)
+ }
  if(!dish){
   const parts=(a.query||'').split(' ').filter(w=>words.includes(w))
   const fallback={...params,query:undefined,cuisine:undefined,sort:'price',limit:12}

@@ -1,0 +1,14 @@
+{
+  "baseline": {
+    "passed": 35,
+    "n": 40,
+    "violations": 0,
+    "calls": 5.275,
+    "p50": 50,
+    "p95": 90,
+    "adversarial": 3
+  },
+  "model": null,
+  "generatedAt": "2026-12-27T15:59:01.398Z",
+  "status": "Skipped: local Ollama model unavailable. Set GENIE_LOCAL_MODEL to an installed model."
+}
