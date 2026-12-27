@@ -125,7 +125,7 @@ async function refresh(){
  cart.replaceChildren()
  if(!count){
   const empty=node(cart,'div',undefined,'empty')
-  empty.innerHTML='<svg viewBox="0 0 200 156" aria-hidden="true"><ellipse cx="100" cy="134" rx="52" ry="6" fill="#081327"/><circle cx="100" cy="76" r="68" fill="#1a3356"/><g stroke-linecap="round" fill="none" stroke-width="5"><path d="M74 53q-11-10 1-22M95 50q-12-11 0-24" stroke="#91b4ea"/><path d="m114 72 45-55m-34 57 46-44" stroke="#ff756d"/><path d="M43 69h114q-5 53-57 53T43 69Z" fill="#a1fa58" stroke="#caff9d"/><path d="M81 86v4m38-4v4m-26 6q7 8 14 0" stroke="#102137"/><path d="M28 49h13m-6-7v14m128 42h10m-5-5v10" stroke="#b0d4ff" stroke-width="3"/></g><circle cx="65" cy="93" r="4" fill="#ff756d"/><circle cx="135" cy="93" r="4" fill="#ff756d"/></svg>'
+  empty.innerHTML='<svg viewBox="0 0 200 156" aria-hidden="true"><ellipse cx="100" cy="134" rx="52" ry="6" fill="#1b0634"/><circle cx="100" cy="76" r="68" fill="#5a2496"/><g stroke-linecap="round" fill="none" stroke-width="5"><path d="M74 53q-11-10 1-22M95 50q-12-11 0-24" stroke="#d9b8ff"/><path d="m114 72 45-55m-34 57 46-44" stroke="#ff5470"/><path d="M43 69h114q-5 53-57 53T43 69Z" fill="#ffd21f" stroke="#ffe680"/><path d="M81 86v4m38-4v4m-26 6q7 8 14 0" stroke="#2a0a4a"/><path d="M28 49h13m-6-7v14m128 42h10m-5-5v10" stroke="#d9b8ff" stroke-width="3"/></g><circle cx="65" cy="93" r="4" fill="#ff5470"/><circle cx="135" cy="93" r="4" fill="#ff5470"/></svg>'
   node(empty,'h3','Your cart is empty')
   node(empty,'p','Pick a meal to see the price and delivery time here.')
  }else{
