@@ -21,7 +21,11 @@ export function parse(text){
  return {query,cuisine,diet,exclude_allergens,quantity,price,max_eta,min_spice,max_spice,light:/light|healthy/.test(t)}
 }
 export async function turn(base,token,text,state={},emit=()=>{}){
- const client=await connect(base,token)
+ const client=process.env.GENIE_SDK==='1'?await (await import('./sdk.js')).sdk(base,token):await connect(base,token)
+ try{return await run(client,text,state,emit)}
+ finally{await client.close?.()}
+}
+async function run(client,text,state,emit){
  let steps=0
  async function call(name,args={}){
   if(++steps>8)throw Error('Step limit')

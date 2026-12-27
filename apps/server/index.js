@@ -21,10 +21,10 @@ export function start({storage,port=0,path=':memory:',clock=Date.now,speed=1,hos
    const origin=req.headers.origin
    if(origin&&origin!=='https://'+req.headers.host&&origin!=='http://'+req.headers.host&&origin!==process.env.PUBLIC_ORIGIN)return send(403,{error:'Origin denied'})
    if(url==='/health')return send(200,{restaurants:s.R.size,dishes:s.D.size})
-   if(['/', '/app.js','/style.css'].includes(url)){
-    const file=url==='/'?'/index.html':url
+   if(['/', '/app.js','/style.css','/lab','/lab.js'].includes(url)){
+    const file=url==='/'?'/index.html':url==='/lab'?'/lab.html':url
     const bytes=readFileSync(new URL('../web'+file,import.meta.url))
-    res.setHeader('Content-Type',({'/':'text/html','/app.js':'text/javascript','/style.css':'text/css'})[url]+'; charset=utf-8')
+    res.setHeader('Content-Type',({'/':'text/html','/lab':'text/html','/lab.js':'text/javascript','/app.js':'text/javascript','/style.css':'text/css'})[url]+'; charset=utf-8')
     return res.end(bytes)
    }
    const bearer=req.headers.authorization?.match(/^Bearer (\S+)$/i)?.[1]

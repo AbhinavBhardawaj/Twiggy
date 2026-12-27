@@ -76,8 +76,8 @@ async function refresh(){
  profile=x.profile
  $('city').textContent='⌖ '+profile.city
  const count=x.items.reduce((n,i)=>n+i.quantity,0)
- $('count').textContent=count+' items'
- $('sheet').textContent='Your cart · '+count+' items · ₹'+x.total
+ $('count').textContent=count+(count===1?' item':' items')
+ $('sheet').textContent='Your cart · '+count+(count===1?' item':' items')+' · ₹'+x.total
  const cart=$('cart')
  cart.replaceChildren()
  if(!count){

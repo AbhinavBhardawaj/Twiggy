@@ -6,5 +6,5 @@ RUN python3 -m venv /venv && /venv/bin/pip install --no-cache-dir -r requirement
 COPY apps apps
 COPY packages packages
 COPY twiggy_genie_v1 twiggy_genie_v1
-ENV NODE_ENV=production
+ENV NODE_ENV=production GENIE_SDK=1
 CMD ["/bin/sh","-c","exec /venv/bin/uvicorn apps.api:app --host 0.0.0.0 --port ${PORT:-8000}"]

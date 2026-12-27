@@ -95,7 +95,7 @@ async def mcp(request: Request):
 
 @app.api_route("/{route:path}", methods=["GET", "POST"])
 async def commerce(route: str, request: Request):
-    if route not in {"", "app.js", "style.css", "health", "api/chat", "api/profile", "api/login",
+    if route not in {"", "app.js", "lab", "lab.js", "style.css", "health", "api/chat", "api/profile", "api/login",
                      "api/demo", "api/signup", "api/logout", "api/token", "api/revoke"} and not route.startswith("api/tools/"):
         raise HTTPException(404)
     return await forward(request)

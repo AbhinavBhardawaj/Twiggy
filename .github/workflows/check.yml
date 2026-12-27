@@ -24,7 +24,7 @@ jobs:
       - run: pip install -r requirements.txt 'mcp>=1.12,<2' ruff mypy
       - run: ruff check apps/api.py tests_live.py && mypy --ignore-missing-imports apps/api.py
       - run: git ls-files '*.js' | xargs -n1 node --check
-      - run: npm test && npm run evals
+      - run: npm test && GENIE_SDK=1 npm run evals
       - name: FastAPI and PostgreSQL via official MCP client
         env:
           DATABASE_URL: postgresql://twiggy:localtest@127.0.0.1:5432/twiggy
