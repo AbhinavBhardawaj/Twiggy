@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twiggy Genie · Your food assistant</title>
+<link rel="stylesheet" href="/style.css">
+<header><div class="brand"><span class="mark">✳</span>Twiggy <em>Genie</em></div><nav><span id="city"></span><button id="settings">Profile &amp; MCP</button></nav></header>
+<main>
+<section class="chat">
+<div id="messages" aria-live="polite">
+<div class="intro"><div class="eyebrow"><i></i> FOOD ASSISTANT &nbsp; / &nbsp; SANDBOX</div>
+<h1>What are you<br>in the <em>mood</em> for?</h1>
+<p>Tell me a craving, a budget or a delivery time.<br>I'll check your saved preferences before adding anything.</p>
+<div class="ideas"><button data-prompt="Something spicy under 300 in 30 minutes, no peanuts">Spicy under ₹300 ↗</button><button data-prompt="A light Jain lunch">Light Jain lunch ↗</button><button data-prompt="A dessert under 150">Dessert under ₹150 ↗</button></div></div>
+</div>
+<form id="composer"><input id="prompt" aria-label="Message Genie" required maxlength="800" placeholder="Try “masala dosa under 400”" autocomplete="off"><button class="primary" aria-label="Send" id="send">↑</button></form>
+<small>Simulated orders only · Kitchen cross-contact cannot be verified.</small>
+</section>
+<button id="sheet">View cart</button>
+<aside id="bag"><div class="row"><h2>Your cart</h2><button id="close">Close</button><span id="count"></span></div>
+<div id="cart"></div><div id="order"></div><div id="rules"></div>
+</aside></main>
+<dialog id="account"><form id="profile">
+<div class="row"><h2 id="title">Welcome to Twiggy</h2><button type="button" id="dismiss">Close</button></div>
+<p id="hint">Choose your preferences for a sandbox session.</p>
+<div id="credentials"><label>Email<input type="email" name="email" autocomplete="email"></label><label>Password<input type="password" name="password" minlength="8" autocomplete="current-password"></label></div>
+<div id="prefs">
+<div class="grid"><label>City<select name="city"><option>Bengaluru</option><option>Mumbai</option><option>Hyderabad</option><option>Chennai</option><option>Delhi</option><option>Pune</option></select></label>
+<label>Diet<select name="diet"><option value="veg">Vegetarian</option><option value="jain">Jain</option><option value="eggetarian">Eggetarian</option><option value="nonveg">Non-veg</option></select></label></div>
+<label>Allergens, comma separated<input name="allergens" placeholder="Peanut, dairy"></label>
+<label>Default budget (₹)<input name="budget" type="number" required min="1" max="1000000" value="500"></label>
+<label>Delivery address<input name="address" placeholder="City centre"></label></div>
+<p role="alert" id="warning"></p>
+<button id="save" class="primary wide">Start demo</button>
+<div id="modes"><button type="button" data-mode="signup">Create account</button><button type="button" data-mode="login">Sign in</button><button type="button" data-mode="demo">Demo</button></div>
+<div id="manage"><h3>Connect an MCP client</h3><code id="endpoint"></code><p>Use Streamable HTTP and a bearer token. Keep it private.</p><button type="button" id="issue">Issue token</button><button type="button" id="revoke">Revoke all</button><button type="button" id="logout">Sign out</button><textarea id="secret" readonly hidden aria-label="MCP token"></textarea></div>
+</form></dialog>
+<script type="module" src="/app.js"></script></html>
