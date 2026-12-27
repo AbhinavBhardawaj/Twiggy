@@ -21,10 +21,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: npm install --ignore-scripts
-      - run: pip install -r requirements.txt 'mcp>=1.12,<2' ruff mypy
+      - run: pip install -r requirements.txt 'mcp>=1.12,<2' 'ruff==0.17.8' mypy
       - run: ruff check apps/api.py tests_live.py && mypy --ignore-missing-imports apps/api.py
       - run: git ls-files '*.js' | xargs -n1 node --check
-      - run: npm test && GENIE_SDK=1 npm run evals
+      - run: npm test && GENIE_SDK=1 npm run evals && npm run conversations && npm run ablation
       - name: FastAPI and PostgreSQL via official MCP client
         env:
           DATABASE_URL: postgresql://twiggy:localtest@127.0.0.1:5432/twiggy
@@ -34,3 +34,5 @@ jobs:
           python -m uvicorn apps.api:app --port 8000 &
           curl --retry 15 --retry-delay 2 --retry-connrefused -fsS http://127.0.0.1:8000/health
           python tests_live.py
+          TOKEN=$(curl -fsS http://127.0.0.1:8000/api/eval/token -H 'Content-Type: application/json' -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}' | python -c 'import json,sys;print(json.load(sys.stdin)["token"])')
+          npx -y @modelcontextprotocol/inspector --cli http://127.0.0.1:8000/mcp --transport http --method tools/list --header "Authorization: Bearer $TOKEN" | grep -q place_order

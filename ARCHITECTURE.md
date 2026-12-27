@@ -63,7 +63,7 @@ sequenceDiagram
 |Allergy or diet mismatch|Normalized aliases, explicit flags, name clues and checks at four stages|Incomplete kitchen declarations and cross-contact|
 |Unapproved purchase|Genie checks a later affirmative, expiring server IDs and transactional replay protection|An external client can fabricate consent|
 |Data leakage|Bearer-derived ownership, isolated session cookies, opaque group invitations|A shared link can be forwarded|
-|Ambiguous requests|Ask for clarification, never substitute a failed search automatically|Rule-based parsing has limited language coverage|
+|Ambiguous requests|Ask for clarification, never substitute a failed search automatically|Rule-based parsing covers common English and Hinglish only|
 |Concurrent edits|Locks, version changes and snapshot hash|Single-process chat coordination|
 
-The profile is authoritative. The optional model ranks only eligible IDs and cannot edit policy, call checkout or obtain secrets through its interface. Demo users should use fictional addresses. Do not add credentials to source control.
+The profile is authoritative. [Language parsing](apps/server/language.js) is pure and separate from [the controller](apps/server/agent.js). The optional model searches and picks only eligible IDs and cannot edit policy, call checkout or obtain secrets through its interface. Demo users should use fictional addresses. Do not add credentials to source control.

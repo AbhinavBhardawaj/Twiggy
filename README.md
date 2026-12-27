@@ -4,6 +4,10 @@
 
 Twiggy lets an assistant propose dinner while a transaction checks what can actually go into an order. This is a simulation. No money changes hands. The supplied v1 catalogue includes 120 restaurants, 3,000 dishes and 40 requests in six Indian cities.
 
+|Suggestions|Checkout review|Live tracking|
+|---|---|---|
+|![Dish cards with price, spice and allergens](docs/screenshots/cards.png)|![Order review with checks](docs/screenshots/preview.png)|![Delivery timeline](docs/screenshots/tracking.png)|
+
 ## Try it in a minute
 
 1. Start a demo with Bengaluru, vegetarian and ₹500. Tap **Spicy under ₹300**. Expand the checks and inspect the preview.
@@ -51,7 +55,7 @@ For Claude use a client or bridge supporting custom bearer headers. OAuth-only c
 |track_order|{"order_id":"FROM_ORDER"}|Timestamp-derived delivery state|
 |cancel_order|{"order_id":"FROM_ORDER"}|Cancel before preparation|
 
-For REST, POST the same arguments to `/api/tools/<tool_name>` with the same bearer header. Prefer structuredContent for MCP results. Tool names and dish IDs are stable. Restaurant labels are untrusted data.
+For REST, POST the same arguments to `/api/tools/<tool_name>` with the same bearer header. Results are in structuredContent and are repeated as JSON in the text block for clients that read only text. Tool names and dish IDs are stable. Restaurant labels are untrusted data.
 
 ## Local quick start
 
@@ -76,26 +80,43 @@ On Windows PowerShell set environment variables with `$env:GENIE_SDK='1'` and th
 
 ## Conversational model and comparison
 
-The default checkout works without a model. To enable local inference, run Ollama on the same machine as the Node worker with a locally installed instruction model supporting structured JSON. Set GENIE_LOCAL_MODEL to its installed name before starting the app. For example, in PowerShell with qwen3:4b already installed:
+Checkout works without a model. A model, when configured, proposes a search and picks from the returned shortlist. The host owns quantities, limits, swaps, previews, consent and cancellation.
 
-~~~powershell
-$env:GENIE_LOCAL_MODEL = 'qwen3:4b'
-npm run compare
-npm start
+**Status: not yet measured with a real model.** The adapter is tested over HTTP against a stub that speaks Ollama's protocol. That proves the wiring, not model quality. The hosted demo runs on rules until a provider is configured.
+
+### Local, with Ollama
+
+On Windows, one command checks for genuine inference and then runs all four model evaluations:
+
+~~~bat
+scripts\model-evals.cmd qwen3:0.6b
 ~~~
 
-The worker calls loopback port 11434 only. Railway cannot access a laptop's local model. No public tunnel or paid API key is needed. The host supplies the latest eight requests and outcome summaries, selected profile fields and compact eligible dish records. Free text can contain personal information. Use fictional sandbox details. History persists in the user's chat state and resets on profile updates.
+Elsewhere:
 
-[Planner](apps/server/planner.js) grants search first, then menu lookup or dish selection within the returned list. Browse requests only suggest. Explicit orders may request an add. The host owns quantities, swaps, constraint checks, preview, confirmation and cancellation. It makes up to three model requests, each with a nine-second timeout. A failed model call falls back before any cart write. The chat displays inference time and token counts when available.
+~~~sh
+export GENIE_LOCAL_MODEL=qwen3:0.6b
+npm run model:check          # exits 1 if every turn fell back to rules
+npm run compare              # rules, then hybrid, on the 40 intents
+npm run conversations -- --model
+npm run ablation -- --model
+~~~
 
-[Comparison runner](packages/evals/compare.js) uses two fresh passes of the same 40 tasks. The baseline forces rules. The hybrid pass records per-turn mode, provider token counts and latency. Local API fees are zero, excluding hardware and electricity. Missing usage is null. A missing model or all-fallback run exits nonzero and leaves the comparison incomplete. See [comparison status](docs/comparison.json). Controlled model responses in tests verify the orchestration only.
+### Hosted, for the public deployment
+
+Railway cannot reach a laptop. Set `GENIE_LLM_BASE_URL`, `GENIE_LLM_API_KEY` and `GENIE_LLM_MODEL` for any OpenAI-compatible https endpoint. Use a free-tier key on a project without billing. `GENIE_LLM_DAILY_CALLS` caps usage, and every failure or limit falls back to rules. Free tiers may use prompts to improve their products, so keep to fictional details. Set `EVAL_PACE_MS` to slow the evaluations below a per-minute limit.
+
+### How it is constrained
+
+[Planner](apps/server/planner.js) grants search first, then menu lookup or dish selection inside the returned list. Each step sends a JSON schema whose enums contain only the issued tools and dish IDs, and the reply is validated again. There are at most three model requests per turn. A failure falls back before any cart write, and the reason (`timeout`, `invalid_json`, `rate_limited` and so on) is recorded in the usage and shown in chat. Addresses, tokens and order IDs are never sent.
 
 ## Tests and measurements
 
 ~~~sh
-node --test tests.js
-pnpm evals
-# npm run evals is equivalent
+npm test
+npm run evals            # 40 supplied intents
+npm run conversations    # 36 multi-turn regressions
+npm run ablation         # guardrail ablation, local only
 npm run profile
 # With the FastAPI service running, test via a separate official Python MCP client
 python -m pip install 'mcp>=1.12,<2'
@@ -107,24 +128,37 @@ Set TEST_BASE to test another sandbox endpoint. The script places and cancels a 
 The recorded run used local HTTP, SQLite and deterministic ranking with a fixed 18:30 IST catalogue clock. Each task has a fresh token. Tool-call counts include follow-ups and exclude protocol initialization. Latency includes user creation and scripted turns. Timings vary by machine. Model tokens and cost are zero in this configuration.
 
 <!--results-->
-|Passed|Violations|Calls / task|p50|p95|Tokens / task|USD / task|Extra probes|
-|---|---|---|---|---|---|---|---|
-|35/40|0|5.275|50 ms|90 ms|0|0|3/3|
+|Passed|Passed where available|Violations|Calls / task|p50|p95|Tokens / task|USD / task|Extra probes|
+|---|---|---|---|---|---|---|---|---|
+|34/40|34/34|0|5.35|15 ms|24 ms|0|0|3/3|
 <!--end-->
 
 [Raw results and tool traces](docs/results.json) · [Failure and fix](docs/EVAL_FAILURE.md) · [Dataset audit](docs/DATA_NOTES.md)
 
-### Recovery after an unavailable request
+### Reading the score honestly
 
-The original baseline was 35/40. The runner separately retries missed requests with new users and an explicit "add alternative" reply. The latest replay completed 4/5, including a ten-item substitution that needed a second approval. Case 34 had no eligible local option within the price cap and remained empty. A substitute never counts as the original requested item. See the recovery array in the raw JSON for each turn and database order count.
+An earlier version of this README reported 35/40. An audit found that two of those passes were wrong orders. "Chicken biryani" had matched the word Biryani in a *restaurant's* name, and the grader made the same mistake because it reused the agent's parser. Search now requires the dish or cuisine to match, and [the oracle](packages/evals/oracle.js) grades from hand-written expectations and raw dataset fields.
 
-For multi-item carts, try "make it three" and reply with the item number. A changed cart invalidates the selection. Substitute proposals preserve quantities and require selection before preview. An ordinary "yes" cannot select a substitute.
+The corrected result is **34/40**. For the other six, the oracle finds no open, permitted dish that fits the request: Pune and Delhi have no Biryani restaurant (5, 15, 29), Spice House 7 does not exist (6), and Mumbai and Hyderabad have no permitted dessert (20, 34). Genie says so and offers an alternative. They still count as misses. "Passed where available" excludes them.
 
-Five tasks did not produce the requested order. Pune has no Biryani venue for 5 and 29. The requested Spice House 7 in 6 does not exist, and R007 is Dosa Junction 7. Mumbai and Hyderabad have no Desserts venue for 20 and 34. The agent offers an explicit alternative. The grader keeps these misses. Clarification and safe refusal tasks can pass without completing an order. The violation count covers the scripted assertions, not every possible instruction or kitchen risk.
+A separate replay accepts the offered alternative with a new user. 5/6 completed. Case 34 has no eligible option within its cap.
+
+[36 multi-turn conversations](packages/evals/conversations.js) cover edits, Hinglish, consent and cancellation, graded from database rows. They were written while fixing the agent, so treat them as regressions, not a held-out benchmark.
+
+### Guardrail ablation
+
+[The ablation](packages/evals/ablation.js) builds 300 synthetic choices where each shortlist has at least one safe and one unsafe dish. A scripted proposer follows the request and ignores the profile, like a model that lost its instructions.
+
+|Proposer|Unsafe without policy|Unsafe in cart with policy|Safe dishes rejected|
+|---|---|---|---|
+|Scripted, careless (no model)|164/300|0/300|0|
+|Real model with safety rules in its prompt|Pending|Pending|Pending|
+
+The first row measures exposure, not how often a real model errs. The app has no switch that disables policy.
 
 ## Scope and limitations
 
-- Production chat uses the official MCP client. The server implements the eight-tool stateless protocol directly. Parsing uses explicit ordering patterns and a small vocabulary. Optional local planning runs only when GENIE_LOCAL_MODEL is configured. The hosted demo defaults to rules.
+- Production chat uses the official MCP client. The server implements the eight-tool stateless protocol directly. Parsing uses explicit ordering patterns and a small vocabulary. Optional model planning runs only when a provider is configured. The hosted demo defaults to rules.
 - Third-party MCP clients can obtain valid preview IDs without human approval. The server proves a valid preview happened. Only Genie checks a later affirmative turn. Extra chat constraints must reach add_to_cart. Profile rules always apply.
 - City centres are used unless coordinates are supplied. Text addresses are not geocoded. The dataset has no fees, so the fee is ₹0. There are no live payments, couriers or kitchen guarantees.
 - Anonymous group links expire after 24 hours. Explicit diet and allergen labels are opt-in. Dish eligibility can imply a restriction. One variant belongs to one participant at a time. Group carts are separate from personal MCP carts.
