@@ -42,7 +42,7 @@ Choose Streamable HTTP in MCP Inspector. Set the URL to `https://twiggy-producti
 }
 ~~~
 
-For Claude use a client or bridge supporting custom bearer headers. OAuth-only clients need an adapter. The server accepts JSON POST requests and returns a JSON response to each RPC. It does not need a persistent MCP session. A GET request alone is not a connectivity test.
+Use an MCP client or bridge that supports custom bearer headers. OAuth-only clients need an adapter. The server accepts JSON POST requests and returns a JSON response to each RPC. It does not need a persistent MCP session. A GET request alone is not a connectivity test.
 
 |Tool|Example arguments|Purpose|
 |---|---|---|
