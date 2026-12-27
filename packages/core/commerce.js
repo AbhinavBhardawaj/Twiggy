@@ -12,6 +12,17 @@ export function profile({city,diet,allergens:avoid=[],budget=500,address,coords}
  if(address!==undefined)check(typeof address==='string'&&address.trim()&&address.length<=240)
  return {city,diet,allergens:allergens(avoid),budget,address:address||city+' centre',coords:coords||cities[city]}
 }
+// A dish or cuisine must match by itself. A venue name counts only when the query names the venue,
+// so "chicken biryani" never returns a kathi roll merely because Biryani Express sells it.
+export function relevant(query,d,r){
+ const words=query.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean)
+ const dish=(d.name+' '+r.cuisine).toLowerCase()
+ const has=(text,w)=>text.includes(w)||w.length>3&&w.endsWith('s')&&text.includes(w.slice(0,-1))
+ if(words.every(w=>has(dish,w)))return true
+ const venue=r.name.toLowerCase().split(' ')
+ if(!venue.slice(0,2).every(w=>words.includes(w)))return false
+ return words.filter(w=>!venue.includes(w)).every(w=>!/^\d+$/.test(w)&&has(dish,w))
+}
 export function commerce(s,clock=Date.now,speed=1){
  const {one,run,all,D,R,transaction}=s
  const issue=async (uid,kind='mcp')=>{
@@ -97,7 +108,7 @@ export function commerce(s,clock=Date.now,speed=1){
     if((menu&&r!==menu)||r.city!==p.city||(a.city&&r.city!==a.city)||(a.restaurant_id&&r.id!==a.restaurant_id))continue
     if((a.open_now??!menu)&&!open(r,now))continue
     if(a.cuisine&&!r.cuisine.toLowerCase().includes(a.cuisine.toLowerCase())||r.rating<a.min_rating||a.veg&&d.veg_type!=='veg'||d.price>a.max_price||d.price<a.min_price||d.spice_level<a.min_spice||d.spice_level>a.max_spice||a.spice_level!=null&&d.spice_level!==a.spice_level)continue
-    if(a.query&&!a.query.toLowerCase().split(/\s+/).every(w=>(r.name+' '+r.cuisine+' '+d.name).toLowerCase().includes(w)))continue
+    if(a.query&&!relevant(a.query,d,r))continue
     const minutes=eta(p,r,[d])
     if(minutes>c.max_eta||d.price>c.max_total)continue
     const ev=party?{allowed:eligible(d,party.actor),violations:[]}:evaluate(p,c,d)
