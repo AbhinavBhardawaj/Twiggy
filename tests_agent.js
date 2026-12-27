@@ -127,3 +127,21 @@ test('outside opening hours the result explains itself and offers nothing',async
  assert.match(reply.message,/closed right now.*IST/)
  assert.equal(state.offer,undefined)
 })
+test('an empty model search is widened once, then falls back',async t=>{
+ const {server}=start({clock:()=>Date.parse('2026-01-01T13:00Z')});await once(server,'listening');t.after(()=>server.close())
+ const base='http://127.0.0.1:'+server.address().port
+ const {token}=await post(base,'/api/eval/token',{city:'Mumbai',diet:'veg',allergens:['peanut'],budget:1000})
+ const seen=[]
+ const model=async x=>{
+  seen.push(x.empty_search)
+  const out=x.matches?{tool:'add_to_cart',dish_id:x.matches.dishes[0].id}:x.empty_search?{tool:'search_restaurants',cuisine:'street food'}:{tool:'search_restaurants',query:'golgappa',cuisine:'street food'}
+  return {output:JSON.stringify(out),inputTokens:1,outputTokens:1}
+ }
+ const x=await turn(base,token,'yaar kuch chatpata sa khilao',{},()=>{},model)
+ assert.equal(x.kind,'preview')
+ assert.equal(x.usage.mode,'model')
+ assert.deepEqual(seen[1],{query:'golgappa',cuisine:'street food'})
+ const stubborn=async()=>({output:'{"tool":"search_restaurants","query":"golgappa"}',inputTokens:1,outputTokens:1})
+ const y=await turn(base,token,'order something spicy',{},()=>{},stubborn)
+ assert.deepEqual([y.usage.calls,y.usage.mode,y.usage.fallback],[2,'fallback','no_results'])
+})

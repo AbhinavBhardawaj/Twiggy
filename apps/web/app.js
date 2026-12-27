@@ -78,6 +78,11 @@ function chips(){
  for(const b of $('allergy').children)b.type='button'
 }
 form.elements.allergens.oninput=chips
+// A default "City centre" address follows the city. A typed address stays.
+form.elements.city.onchange=()=>{
+ const field=form.elements.address
+ if(/^(Bengaluru|Mumbai|Hyderabad|Chennai|Delhi|Pune) centre$/.test(field.value))field.value=form.elements.city.value+' centre'
+}
 form.onsubmit=async e=>{
  e.preventDefault()
  const data=Object.fromEntries(new FormData(form))

@@ -6,6 +6,7 @@ const system = [
  'The "tool" field must be one of the names in tools. Fill only the fields listed for that tool.',
  'search_restaurants: use a short dish word in query or a cuisine. Never put prices, allergens or IDs there.',
  'Set min_spice 4 only when the user wants spicy food. Set max_spice 2 only when they want mild food.',
+ 'If empty_search is present it found nothing. Search again with fewer or broader fields, usually cuisine or spice without query.',
  'After matches are listed choose the dish_id that fits the request best.',
  'suggest is for browsing or questions. add_to_cart is only for a clear order.',
  'clarify is only for a request with no hint of taste, dish, cuisine, meal or price.',
@@ -107,15 +108,16 @@ export async function plan({model,usage,state,cart,text,params,call,canAdd,rejec
  const context={request:text,history:state.history||[],cart:cart.items.map(compact),
   constraints:{...cart.constraints,...params},city:cart.profile.city,diet:cart.profile.diet,
   budget:cart.profile.budget,avoid:cart.profile.allergens}
- let matches,records=[]
+ let matches,records=[],empty_search
  try{
-  for(let step=0;step<3;step++){
+  // At most three model calls, or four when the first search came back empty.
+  for(let step=0;step<(empty_search?4:3);step++){
    const tools=matches?{suggest:['dish_id'],...(canAdd?{add_to_cart:['dish_id']}:{}),
-    ...(step===1?{get_menu:['restaurant_id']}:{} )}:{search_restaurants:['query','cuisine','min_spice','max_spice'],clarify:[]}
+    ...(step===1&&!empty_search?{get_menu:['restaurant_id']}:{} )}:{search_restaurants:['query','cuisine','min_spice','max_spice'],clarify:[]}
    const start=performance.now()
    let raw
    usage.calls++
-   try{raw=await model({...context,tools,matches,format:schema(tools,matches)})}
+   try{raw=await model({...context,tools,matches,empty_search,format:schema(tools,matches)})}
    finally{usage.modelMs+=Math.round(performance.now()-start-(raw?.waitedMs||0))}
    for(const k of ['inputTokens','outputTokens']){
     if(Number.isSafeInteger(raw[k])&&raw[k]>=0)usage[k]+=raw[k]
@@ -138,7 +140,13 @@ export async function plan({model,usage,state,cart,text,params,call,canAdd,rejec
     }
     const result=await call(tool,request)
     const found=(result.dishes||[]).filter(d=>!reject(d)&&(!matches||matches.dishes.some(x=>x.id===d.id))).slice(0,8)
-    if(!found.length)throw Error('no_results')
+    if(!found.length){
+     // One wider attempt, unless kitchens are closed or the user's own words already fix the search.
+     const chosen=Object.fromEntries(Object.entries(args).filter(([k])=>locked[k]===undefined))
+     if(matches||empty_search||result.closed_now||!Object.keys(chosen).length)throw Error('no_results')
+     empty_search=chosen
+     continue
+    }
     records=found
     matches={dishes:found.map(compact),restaurants:result.restaurants.filter(r=>found.some(d=>d.restaurant_id===r.id)).map(({id,name})=>({id,name}))}
     continue
